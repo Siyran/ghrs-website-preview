@@ -17,7 +17,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Figtree:ital,wght@0,400..800;1,500..700&family=Noto+Sans:wght@400..700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/base.css?v=6">
+<link rel="stylesheet" href="assets/css/base.css?v=7">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -816,6 +816,10 @@ window.addEventListener('DOMContentLoaded', function () {
   .partners{margin-top:24px;font-size:.92rem}
   .partners b{color:#fff;font-weight:600}
   .status{margin-top:12px;font-size:.92rem;color:#fff}
+  .lead-by{display:flex;align-items:center;gap:14px;margin-top:24px;padding:12px 18px 12px 12px;border-radius:999px;background:oklch(1 0 0 / .07);width:fit-content;max-width:100%}
+  .lead-by img{width:56px;height:56px;border-radius:50%;object-fit:cover;object-position:50% 30%;border:2px solid var(--lime);flex:none}
+  .lead-by span{display:block;font-size:.85rem;line-height:1.35}
+  .lead-by b{display:block;color:#fff;font-family:var(--serif);font-weight:600;font-size:1.05rem}
 
   /* ---------- data story ---------- */
   .story{margin-top:120px;border-top:1px solid oklch(1 0 0 / .16)}
@@ -880,6 +884,7 @@ window.addEventListener('DOMContentLoaded', function () {
         <p class="meta">GHRS-led | Asia-Pacific</p>
         <h3 data-reveal="mask"><span class="line"><span>Shrinking the Malaria Map</span></span></h3>
         <p data-reveal="up"><em>From Shrinking to Eliminating Malaria in the Asia-Pacific: Towards a Malaria-free World</em> is a GHRS-led follow-up to the 2019 Lancet Commission on Malaria Eradication and the WHO malaria eradication report. Led by Dr. Altaf Lal, a former Lancet commissioner, it unites 110+ authors from 40 institutions in 22 countries.</p>
+        <div class="lead-by" data-reveal="up"><img src="assets/img/team/altaf-lal.jpg" alt="" width="520" height="520" loading="lazy"><div><b>Dr. Altaf Lal</b><span>Lead, Founder of GHRS</span></div></div>
         <p data-reveal="up">Its ten chapters use surveillance data, country analyses and forecasts to 2050 to outline what the Asia-Pacific needs to become the next malaria-free region.</p>
         <div class="fstats" data-stagger>
           <div><b data-count="22">22</b><span>countries</span></div>
@@ -1117,6 +1122,7 @@ window.addEventListener('DOMContentLoaded', function () {
     border:4px solid #fff;box-shadow:0 0 0 2px var(--teal), 0 18px 36px -18px rgba(22,78,99,.5);
     display:grid;place-items:center;font-family:var(--serif);font-weight:600;font-size:2.6rem;color:#fff;background:var(--forest);
   }
+  @media (max-width:899px){.person{justify-items:start}.person .avatar{width:200px;height:200px}}
   .person .role{font-size:.82rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--green)}
   .person h3{font-size:var(--fs-2xl);margin-top:8px}
   .person .bio{font-size:var(--fs-md);line-height:1.6}
@@ -1146,7 +1152,7 @@ window.addEventListener('DOMContentLoaded', function () {
     </div>
 
     <article class="person" data-reveal="up">
-      <img class="avatar" src="assets/img/team/altaf-lal.jpg" alt="Dr. Altaf Lal" width="520" height="520" loading="lazy">
+      <img class="avatar" src="assets/img/team/altaf-lal.jpg" alt="Dr. Altaf Lal" width="520" height="520" decoding="async">
       <div>
         <p class="role">Founder, GHRS</p>
         <h3>Dr. Altaf Lal</h3>
@@ -1324,7 +1330,7 @@ window.addEventListener('DOMContentLoaded', function () {
 
 
 <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js" defer></script>
-<script src="assets/js/main.js?v=6" defer></script>
-<script src="assets/js/motion.js?v=6" defer></script>
+<script src="assets/js/main.js?v=7" defer></script>
+<script src="assets/js/motion.js?v=7" defer></script>
 </body>
 </html>

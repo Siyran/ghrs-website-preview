@@ -127,6 +127,7 @@
       var len = p.getTotalLength(); p.style.strokeDasharray = len; p.style.strokeDashoffset = len; return [p, len];
     });
     c._last = -1;
+    c._viz = c.querySelector('.viz');
   });
   var marquees = $$('[data-marquee]');
   var lights = $$('[data-lightlist] > li');
@@ -137,6 +138,8 @@
   var hero = document.querySelector('[data-hero]');
   var tracks = $$('[data-hscroll]');
   var desktop = window.matchMedia('(min-width: 1024px) and (min-height: 760px)');
+  var wide = window.matchMedia('(min-width: 1024px)');
+  var small = window.matchMedia('(max-width: 767px)');
 
   function sizeTracks() {
     tracks.forEach(function (wrap) {
@@ -166,7 +169,7 @@
     texts.forEach(function (el) {
       var r = el.getBoundingClientRect();
       if (r.bottom < 0 || r.top > vh) return;
-      var start = vh * 0.85, end = vh * 0.35;
+      var start = vh * (small.matches ? 0.95 : 0.85), end = vh * (small.matches ? 0.55 : 0.35);
       var p = Math.min(1, Math.max(0, (start - r.top) / (start - end + r.height * 0.6)));
       var words = el.children, lit = p * words.length;
       for (var i = 0; i < words.length; i++) {
@@ -175,18 +178,26 @@
       }
     });
 
+    /* hero drifts down gently on large screens only; it never fades, so the figures stay readable */
     if (hero) {
-      var y = window.scrollY, h = hero.offsetHeight || vh;
-      var q = Math.min(1, y / (h * 0.8));
-      hero.style.transform = 'translate3d(0,' + (q * 80).toFixed(1) + 'px,0)';
-      hero.style.opacity = (1 - q * 0.9).toFixed(3);
+      if (wide.matches) {
+        var q = Math.min(1, window.scrollY / ((hero.offsetHeight || vh) * 0.8));
+        hero.style.transform = 'translate3d(0,' + (q * 60).toFixed(1) + 'px,0)';
+      } else hero.style.transform = '';
     }
 
     chapters.forEach(function (c) {
       var r = c.getBoundingClientRect();
       if (r.bottom < -vh || r.top > vh * 2) return;
-      var span = Math.max(1, r.height - vh * 0.7);
-      var p = Math.min(1, Math.max(0, (vh * 0.62 - r.top) / span));
+      var p;
+      if (desktop.matches) {
+        var span = Math.max(1, r.height - vh * 0.7);
+        p = Math.min(1, Math.max(0, (vh * 0.62 - r.top) / span));
+      } else {
+        /* phones and tablets: the chart sits under the text, so animate it while the chart itself crosses the screen */
+        var vr = (c._viz || c).getBoundingClientRect();
+        p = Math.min(1, Math.max(0, (vh * 0.95 - vr.top) / (vh * 0.55)));
+      }
       p = Math.round(p * 1000) / 1000;
       if (p === c._last) return;
       c._last = p;
@@ -200,7 +211,7 @@
     });
 
     lights.forEach(function (li) {
-      li.classList.toggle('is-on', li.getBoundingClientRect().top < vh * 0.62);
+      li.classList.toggle('is-on', li.getBoundingClientRect().top < vh * (small.matches ? 0.85 : 0.62));
     });
 
     marquees.forEach(function (m) {
