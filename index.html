@@ -1,0 +1,1330 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta name="robots" content="noindex, nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Global Health Research and Strategies LLC | Evidence for the decisions that end diseases</title>
+<meta name="description" content="GHRS helps governments, funders, multilateral agencies and pharmaceutical companies answer three questions: What's coming? What's working? What is it worth?">
+<meta name="theme-color" content="#164E63">
+<meta property="og:title" content="Global Health Research and Strategies LLC">
+<meta property="og:description" content="Evidence for the decisions that end diseases. Forecasting, evaluation, value evidence and strategy for global health.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://ghrs.llc/">
+<meta property="og:image" content="https://ghrs.llc/assets/img/logo-full.png">
+<link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:ital,wght@0,400..800;1,500..700&family=Noto+Sans:wght@400..700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/base.css?v=6">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+
+
+<style>
+  .site-header{
+    position:fixed;top:0;left:0;right:0;z-index:50;
+    background:transparent;border-bottom:1px solid transparent;
+    transition:background .4s var(--ease), border-color .4s var(--ease), box-shadow .4s var(--ease);
+  }
+  .site-header.is-scrolled,.site-header.is-open{
+    background:rgba(247,253,254,.94);border-bottom-color:var(--line);
+    backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+    box-shadow:0 8px 30px -22px rgba(16,58,76,.6);
+  }
+  @supports not (backdrop-filter:blur(1px)){.site-header.is-scrolled,.site-header.is-open{background:var(--bg)}}
+  .read-progress{position:absolute;left:0;right:0;bottom:-1px;height:3px;background:var(--lime);transform:scaleX(0);transform-origin:left;pointer-events:none}
+  .site-header .bar{height:var(--header-h);display:flex;align-items:center;justify-content:space-between;gap:24px}
+
+  .brand{display:flex;align-items:center;gap:12px;text-decoration:none;flex:none}
+  .brand .chip{background:#fff;border-radius:12px;padding:6px 8px}
+  .brand .logo-mark{width:46px}
+  .brand-text{font-family:var(--serif);font-weight:600;font-size:1.08rem;line-height:1.1;color:#fff;transition:color .4s var(--ease)}
+  .brand-text small{display:block;font-family:var(--sans);font-weight:500;font-size:.74rem;letter-spacing:.02em;opacity:.8;margin-top:2px}
+
+  .nav{display:flex;align-items:center;gap:6px}
+  .nav-links{list-style:none;display:flex;gap:2px}
+  .nav-links a{
+    position:relative;display:block;padding:10px 14px;text-decoration:none;
+    font-weight:550;font-size:.95rem;color:oklch(1 0 0 / .88);transition:color .25s var(--ease);
+  }
+  .nav-links a::after{content:"";position:absolute;left:14px;right:14px;bottom:5px;height:2px;border-radius:2px;background:var(--lime);transform:scaleX(0);transform-origin:left;transition:transform .35s var(--ease)}
+  .nav-links a:hover::after,.nav-links a[aria-current="true"]::after{transform:scaleX(1)}
+  .nav-links a:hover{color:#fff}
+  .nav-cta{margin-left:14px;min-height:46px;padding:0 22px;font-size:.92rem}
+
+  .is-scrolled .brand-text,.is-open .brand-text{color:var(--ink)}
+  .is-scrolled .nav-links a,.is-open .nav-links a{color:var(--ink-2)}
+  .is-scrolled .nav-links a:hover,.is-scrolled .nav-links a[aria-current="true"]{color:var(--ink)}
+
+  .nav-toggle{display:none;width:46px;height:46px;border-radius:12px;position:relative;background:oklch(1 0 0 / .14)}
+  .is-scrolled .nav-toggle,.is-open .nav-toggle{background:var(--mint)}
+  .nav-toggle span{position:absolute;left:13px;right:13px;height:2px;background:#fff;border-radius:2px;transition:transform .4s var(--ease), background .3s}
+  .is-scrolled .nav-toggle span,.is-open .nav-toggle span{background:var(--ink)}
+  .nav-toggle span:nth-child(1){top:18px}
+  .nav-toggle span:nth-child(2){top:26px}
+  .is-open .nav-toggle span:nth-child(1){transform:translateY(4px) rotate(45deg)}
+  .is-open .nav-toggle span:nth-child(2){transform:translateY(-4px) rotate(-45deg)}
+
+  @media (max-width:1023px){
+    .nav-toggle{display:block}
+    .nav{
+      position:fixed;inset:var(--header-h) 0 auto 0;flex-direction:column;align-items:stretch;gap:0;
+      background:var(--bg);border-bottom:1px solid var(--line);padding:8px 20px 24px;
+      box-shadow:0 30px 40px -30px rgba(16,58,76,.4);
+      opacity:0;visibility:hidden;transform:translateY(-8px);
+      transition:opacity .3s var(--ease), transform .3s var(--ease), visibility 0s linear .3s;
+    }
+    .is-open .nav{opacity:1;visibility:visible;transform:none;transition:opacity .3s var(--ease), transform .3s var(--ease)}
+    .nav-links{flex-direction:column}
+    .nav-links a{padding:14px 6px;font-size:1.1rem;color:var(--ink-2)}
+    .nav-links a::after{left:6px;right:auto;width:28px}
+    .nav-cta{margin:14px 0 0}
+  }
+  @media (max-width:480px){.brand-text small{display:none}}
+
+  /* ==========================================================================
+     OPENING SCREEN (first visit per browser session; skipped for reduced motion)
+     1. the five figures rise and their heads pop in
+     2. the rising line draws through them and the end dot lands
+     3. the name and tagline reveal, a progress line fills (about 2.5 s in all)
+     4. the screen lifts away with a curved edge to reveal the hero
+     Click, tap or press any key to skip.
+     ========================================================================== */
+  .intro-screen{
+    position:fixed;inset:0;z-index:100;display:none;place-items:center;overflow:hidden;cursor:pointer;
+    background:radial-gradient(120% 90% at 50% 45%, #0E6049 0%, #0A4D3A 45%, #06382A 100%);
+  }
+  .intro-on .intro-screen{display:grid}
+  .intro-screen::before{ /* faint data grid */
+    content:"";position:absolute;inset:-2px;opacity:.09;pointer-events:none;
+    background-image:linear-gradient(#fff 1px,transparent 1px),linear-gradient(90deg,#fff 1px,transparent 1px);background-size:64px 64px;
+    -webkit-mask-image:radial-gradient(circle at 50% 45%,#000 0%,transparent 65%);mask-image:radial-gradient(circle at 50% 45%,#000 0%,transparent 65%);
+  }
+  .intro-stage{position:relative;display:grid;justify-items:center;text-align:center;padding:24px}
+  .intro-screen .mark{width:min(300px,62vw);overflow:visible}
+  .intro-screen .fig rect{transform-box:fill-box;transform-origin:50% 100%;transform:scaleY(0)}
+  .intro-screen .fig circle{transform-box:fill-box;transform-origin:center;transform:scale(0)}
+  .intro-screen .wave{stroke-dasharray:1;stroke-dashoffset:1}
+  .intro-screen .tip{transform-box:fill-box;transform-origin:center;transform:scale(0)}
+  .intro-screen .ring{transform-box:fill-box;transform-origin:center;opacity:0}
+  .intro-screen .name{margin-top:34px;font-family:var(--serif);font-weight:700;color:#fff;font-size:clamp(1.5rem,1.1rem + 1.6vw,2.4rem);line-height:1.1;letter-spacing:-.02em}
+  .intro-screen .name .w{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.08em}
+  .intro-screen .name .w > span{display:inline-block;transform:translateY(110%)}
+  .intro-screen .sub{margin-top:10px;color:#BDE8D6;font-size:clamp(.95rem,.9rem + .3vw,1.15rem);letter-spacing:.02em;opacity:0}
+  .intro-screen .tag{margin-top:26px;display:flex;flex-wrap:wrap;justify-content:center;gap:6px 14px;font-weight:600;font-size:clamp(.9rem,.85rem + .3vw,1.05rem);color:rgba(255,255,255,.35)}
+  .intro-screen .tag span{transition:color .35s ease}
+  .intro-screen .tag{opacity:0}
+  .intro-on .intro-screen .tag{animation:iFade .4s ease-out 1.3s forwards}
+  .intro-screen .bar{position:absolute;left:50%;bottom:9vh;width:min(220px,50vw);height:3px;border-radius:3px;background:rgba(255,255,255,.15);transform:translateX(-50%);overflow:hidden}
+  .intro-screen .bar i{position:absolute;inset:0;background:linear-gradient(90deg,#5EEAD4,#7BD13B);transform:scaleX(0);transform-origin:left}
+  .intro-screen .skip-hint{position:absolute;right:24px;bottom:22px;font-size:.8rem;color:rgba(255,255,255,.55);opacity:0}
+
+  .intro-on .intro-screen .fig rect{animation:iBar .5s cubic-bezier(.23,1,.32,1) forwards}
+  .intro-on .intro-screen .fig circle{animation:iHead .4s cubic-bezier(.34,1.56,.64,1) forwards}
+  .intro-on .intro-screen .wave{animation:iDraw .6s cubic-bezier(.65,0,.35,1) .45s forwards}
+  .intro-on .intro-screen .tip{animation:iHead .35s cubic-bezier(.34,1.7,.64,1) 1s forwards}
+  .intro-on .intro-screen .ring{animation:iRing 1s ease-out 1.1s 1}
+  .intro-on .intro-screen .name .w > span{animation:iUp .55s cubic-bezier(.23,1,.32,1) forwards}
+  .intro-on .intro-screen .sub{animation:iFade .4s ease-out 1.25s forwards}
+  .intro-on .intro-screen .bar i{animation:iFill 1.75s cubic-bezier(.45,0,.2,1) .05s forwards}
+  .intro-on .intro-screen .skip-hint{animation:iFade .4s ease-out .5s forwards}
+  .intro-on .intro-screen .tag span:nth-child(1){animation:iLit .01s linear 1.35s forwards}
+  .intro-on .intro-screen .tag span:nth-child(2){animation:iLit .01s linear 1.45s forwards}
+  .intro-on .intro-screen .tag span:nth-child(3){animation:iLit .01s linear 1.55s forwards}
+  .intro-on .intro-screen .tag span:nth-child(4){animation:iLit .01s linear 1.65s forwards}
+  /* exit: the panel lifts with a curved bottom edge */
+  .intro-leaving .intro-screen{animation:iLift .7s cubic-bezier(.76,0,.24,1) forwards}
+  .intro-leaving .intro-stage{animation:iAway .55s cubic-bezier(.76,0,.24,1) forwards}
+  .intro-on .s-hero *{animation-play-state:paused}
+
+  @keyframes iBar{to{transform:scaleY(1)}}
+  @keyframes iHead{to{transform:scale(1)}}
+  @keyframes iDraw{to{stroke-dashoffset:0}}
+  @keyframes iRing{0%{opacity:.9;transform:scale(1)}100%{opacity:0;transform:scale(3.2)}}
+  @keyframes iUp{to{transform:none}}
+  @keyframes iFade{to{opacity:1}}
+  @keyframes iFill{to{transform:scaleX(1)}}
+  @keyframes iLit{to{color:#fff}}
+  @keyframes iLift{
+    0%{clip-path:ellipse(150% 150% at 50% 0%)}
+    100%{clip-path:ellipse(150% 0% at 50% 0%)}
+  }
+  @keyframes iAway{to{transform:translateY(-18vh) scale(.92);opacity:0}}
+</style>
+
+<div class="intro-screen" aria-hidden="true">
+  <div class="intro-stage">
+    <svg class="mark" viewBox="186 262 462 322">
+      <g class="fig"><rect x="193" y="468" width="33" height="112" rx="16.5" fill="#fff" style="animation-delay:0.05s"/><circle cx="209" cy="438" r="20" fill="#fff" style="animation-delay:0.23s"/></g>
+      <g class="fig"><rect x="271" y="437" width="32" height="133" rx="16.0" fill="#fff" style="animation-delay:0.11s"/><circle cx="287" cy="406" r="20" fill="#fff" style="animation-delay:0.29s"/></g>
+      <g class="fig"><rect x="348" y="382" width="32" height="198" rx="16.0" fill="#fff" style="animation-delay:0.17s"/><circle cx="364" cy="352" r="21" fill="#fff" style="animation-delay:0.35s"/></g>
+      <g class="fig"><rect x="418" y="443" width="31" height="119" rx="15.5" fill="#fff" style="animation-delay:0.23s"/><circle cx="434" cy="414" r="19" fill="#fff" style="animation-delay:0.41s"/></g>
+      <g class="fig"><rect x="486" y="387" width="31" height="163" rx="15.5" fill="#fff" style="animation-delay:0.29s"/><circle cx="501" cy="358" r="20" fill="#fff" style="animation-delay:0.47s"/></g>
+      <path d="M224 525 C 262 532 292 510 320 494 C 348 478 374 465 406 468 C 440 471 456 490 492 481 C 540 470 584 420 612 336" fill="none" stroke="#0D5C46" stroke-width="36" stroke-linecap="round" class="wave" pathLength="1"/>
+      <path d="M224 525 C 262 532 292 510 320 494 C 348 478 374 465 406 468 C 440 471 456 490 492 481 C 540 470 584 420 612 336" fill="none" stroke="#fff" stroke-width="22" stroke-linecap="round" class="wave" pathLength="1"/>
+      <circle class="ring" cx="619" cy="291" r="24" fill="none" stroke="#7BD13B" stroke-width="4"/>
+      <circle class="tip" cx="619" cy="291" r="24" fill="#7BD13B"/>
+    </svg>
+    <p class="name"><span class="w"><span style="animation-delay:.85s">Global</span></span> <span class="w"><span style="animation-delay:.9s">Health</span></span> <span class="w"><span style="animation-delay:.95s">Research</span></span> <span class="w"><span style="animation-delay:1s">and</span></span> <span class="w"><span style="animation-delay:1.05s">Strategies</span></span></p>
+    <p class="sub">Evidence for the decisions that end diseases</p>
+    <p class="tag"><span>Data.</span><span>Evidence.</span><span>Insight.</span><span>Foresight.</span></p>
+  </div>
+  <div class="bar"><i></i></div>
+  <span class="skip-hint">Click to skip</span>
+</div>
+<script>
+  (function () {
+    try {
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches || sessionStorage.getItem('ghrs-intro')) return;
+      sessionStorage.setItem('ghrs-intro', '1');
+      var html = document.documentElement, done = false, t1, t2;
+      html.classList.add('intro-on');
+      function leave() {
+        if (done) return; done = true; clearTimeout(t1);
+        html.classList.add('intro-leaving');
+        t2 = setTimeout(function () { html.classList.remove('intro-on', 'intro-leaving'); }, 700);
+      }
+      t1 = setTimeout(leave, 1850);
+      document.addEventListener('DOMContentLoaded', function () {
+        var el = document.querySelector('.intro-screen');
+        if (el) el.addEventListener('click', leave);
+      });
+      window.addEventListener('keydown', leave, { once: true });
+    } catch (e) {}
+  })();
+</script>
+
+<div id="top-sentinel" aria-hidden="true" style="position:absolute;top:0;height:60px;width:1px"></div>
+<header class="site-header">
+  <div class="container bar">
+    <a class="brand" href="#top" aria-label="Global Health Research and Strategies LLC, back to top">
+      <span class="chip"><svg class="logo-mark" viewBox="186 262 462 322" aria-hidden="true" focusable="false">
+  <defs>
+    <linearGradient id="lm-wave" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#14B04F"/><stop offset="1" stop-color="#6CC20A"/></linearGradient>
+    <linearGradient id="lm-b2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0E8C8C"/><stop offset="1" stop-color="#0B7A6E"/></linearGradient>
+    <linearGradient id="lm-b3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0B3D2E"/><stop offset="1" stop-color="#0E7E72"/></linearGradient>
+  </defs>
+  <rect x="193" y="468" width="33" height="112" rx="16.5" fill="#0B3D2E"/><circle cx="209" cy="438" r="20" fill="#0B3D2E"/>
+  <rect x="271" y="437" width="32" height="133" rx="16" fill="url(#lm-b2)"/><circle cx="287" cy="406" r="20" fill="#0E9696"/>
+  <rect x="348" y="382" width="32" height="198" rx="16" fill="url(#lm-b3)"/><circle cx="364" cy="352" r="21" fill="#0B3D2E"/>
+  <rect x="418" y="443" width="31" height="119" rx="15.5" fill="#0AA5B0"/><circle cx="434" cy="414" r="19" fill="#2DB84A"/>
+  <rect x="486" y="387" width="31" height="163" rx="15.5" fill="#12A88C"/><circle cx="501" cy="358" r="20" fill="#3DBE3A"/>
+  <path d="M224 525 C 262 532 292 510 320 494 C 348 478 374 465 406 468 C 440 471 456 490 492 481 C 540 470 584 420 612 336" fill="none" stroke="#fff" stroke-width="34" stroke-linecap="round"/>
+  <path d="M224 525 C 262 532 292 510 320 494 C 348 478 374 465 406 468 C 440 471 456 490 492 481 C 540 470 584 420 612 336" fill="none" stroke="url(#lm-wave)" stroke-width="22" stroke-linecap="round"/>
+  <circle cx="619" cy="291" r="24" fill="#6CC20A"/>
+</svg>
+</span>
+      <span class="brand-text">Global Health Research<small>and Strategies LLC</small></span>
+    </a>
+
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-menu" aria-label="Open menu">
+      <span></span><span></span>
+    </button>
+
+    <nav class="nav" id="site-menu" aria-label="Main">
+      <ul class="nav-links">
+        <li><a href="#services">Services</a></li>
+        <li><a href="#work">Our work</a></li>
+        <li><a href="#research">Research</a></li>
+        <li><a href="#why-ghrs">Why GHRS</a></li>
+        <li><a href="#team">Team</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+      <a class="btn nav-cta" href="https://calendly.com/info-ghrsllc" target="_blank" rel="noopener">Book a scoping call</a>
+    </nav>
+  </div>
+  <div class="read-progress" aria-hidden="true"></div>
+</header>
+
+
+<main id="main">
+
+<style>
+  .s-hero{position:relative;min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden;isolation:isolate;color:var(--on-dark);background:var(--forest)}
+  .s-hero .bgimg{position:absolute;inset:-8% 0 -8% 0;z-index:-2}
+  .s-hero .bgimg img{width:100%;height:100%;object-fit:cover;object-position:62% 40%}
+  @media (prefers-reduced-motion:no-preference){
+    .s-hero .bgimg img{animation:kenburns 22s ease-out both}
+    @keyframes kenburns{from{transform:scale(1.14)}to{transform:scale(1)}}
+  }
+  .s-hero::before{content:"";position:absolute;inset:0;z-index:-1;
+    background:
+      linear-gradient(180deg, rgba(12,44,58,.8) 0%, transparent 26%),
+      linear-gradient(90deg, rgba(12,44,58,.96) 0%, rgba(12,44,58,.9) 45%, rgba(12,44,58,.62) 70%, rgba(12,44,58,.3) 100%),
+      linear-gradient(0deg, rgba(12,44,58,.95) 0%, rgba(12,44,58,.5) 30%, transparent 50%)}
+  @media (max-width:767px){.s-hero::before{background:linear-gradient(0deg, rgba(12,44,58,.97) 30%, rgba(12,44,58,.8) 100%)}}
+  .s-hero .content{padding-top:calc(var(--header-h) + 64px);padding-bottom:36px}
+  .s-hero .eyebrow{color:var(--lime)}
+  .s-hero h1{color:#fff;font-size:var(--fs-3xl);line-height:1.03;letter-spacing:-.025em;max-width:11.5em;margin-top:22px;text-shadow:0 2px 24px rgba(6,28,38,.45)}
+  .s-hero h1 em{font-style:italic;font-weight:500;color:var(--lime)}
+  .s-hero .intro{margin-top:26px;font-size:var(--fs-md);max-width:34em;color:#fff;text-shadow:0 1px 14px rgba(6,28,38,.6)}
+
+  /* curved underline under "end diseases." (echoes the rising line in the logo; draws in after the headline) */
+  .s-hero h1 .wd.mark{padding-bottom:.34em;margin-bottom:-.34em}
+  .s-hero h1 .mark > span{position:relative}
+  .s-hero h1 .swoosh{position:absolute;left:-.02em;right:.1em;bottom:-.3em;width:calc(100% - .08em);height:.36em;overflow:visible;pointer-events:none}
+  .s-hero h1 .swoosh path{fill:none;stroke-linecap:round}
+  .s-hero h1 .swoosh .s1{stroke:url(#swoosh-grad);stroke-width:6.5}
+  .s-hero h1 .swoosh .s2{stroke:#5EEAD4;stroke-width:2.5;opacity:.55}
+  @media (prefers-reduced-motion:no-preference){
+    .s-hero h1 .swoosh path{stroke-dasharray:1;stroke-dashoffset:1;animation:swoosh 1.1s cubic-bezier(.65,0,.35,1) 1.1s forwards}
+    .s-hero h1 .swoosh .s2{animation-delay:1.35s}
+    @keyframes swoosh{to{stroke-dashoffset:0}}
+  }
+  .s-hero .actions{margin-top:36px;display:flex;flex-wrap:wrap;gap:12px}
+
+  .s-hero h1 .wd{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.12em;margin-bottom:-.12em}
+  .s-hero h1 .wd > span{display:inline-block}
+  @media (prefers-reduced-motion:no-preference){
+    .s-hero h1 .wd > span{transform:translateY(110%);animation:wordUp 1.1s var(--ease) forwards}
+    .s-hero .fade{opacity:0;transform:translateY(20px);animation:fadeUp 1s var(--ease) forwards}
+    @keyframes wordUp{to{transform:none}}
+    @keyframes fadeUp{to{opacity:1;transform:none}}
+  }
+
+  .figures{border-top:1px solid oklch(1 0 0 / .2);display:grid;margin-top:64px}
+  @media (min-width:800px){.figures{grid-template-columns:repeat(3,1fr)}}
+  .figures div{padding:22px 0 26px}
+  @media (min-width:800px){.figures div{padding:28px 28px 34px 0}.figures div + div{padding-left:28px;border-left:1px solid oklch(1 0 0 / .2)}}
+  @media (max-width:799px){.figures div + div{border-top:1px solid oklch(1 0 0 / .14)}}
+  .figures b{display:block;font-family:var(--serif);font-weight:600;font-size:clamp(2.2rem,1.6rem + 2vw,3.2rem);line-height:1;color:#fff;letter-spacing:-.02em}
+  .figures span{display:block;margin-top:10px;font-size:.95rem;color:#E6FAFD;max-width:28ch}
+
+  .scroll-cue{position:absolute;right:44px;bottom:44px;display:none;align-items:center;gap:12px;font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;color:var(--on-dark-2);writing-mode:vertical-rl}
+  .scroll-cue i{width:1.5px;height:56px;background:oklch(1 0 0 / .3);position:relative;overflow:hidden}
+  .scroll-cue i::after{content:"";position:absolute;left:0;right:0;top:-40%;height:40%;background:var(--lime)}
+  @media (prefers-reduced-motion:no-preference){.scroll-cue i::after{animation:cue 2s ease-in-out infinite}}
+  @keyframes cue{to{top:100%}}
+  @media (min-width:1300px){.scroll-cue{display:flex}}
+  .s-hero .credit{position:absolute;right:16px;bottom:10px;color:var(--on-dark-2);opacity:.6}
+</style>
+
+<section class="s-hero" id="top" aria-labelledby="hero-title">
+  <div class="bgimg" data-parallax="0.18" aria-hidden="true">
+    <img src="https://images.unsplash.com/photo-1768052271115-3a01d2b042b9?w=2000&q=75&auto=format&fit=crop" alt="" width="2000" height="1333" fetchpriority="high">
+  </div>
+
+  <div class="container content" data-hero>
+    <span class="eyebrow fade" style="animation-delay:.1s">Global health research and strategy</span>
+    <h1 id="hero-title" aria-label="Evidence for the decisions that end diseases.">
+      <span class="wd" aria-hidden="true"><span style="animation-delay:.15s">Evidence</span></span>
+      <span class="wd" aria-hidden="true"><span style="animation-delay:.22s">for</span></span>
+      <span class="wd" aria-hidden="true"><span style="animation-delay:.29s">the</span></span>
+      <span class="wd" aria-hidden="true"><span style="animation-delay:.36s">decisions</span></span>
+      <span class="wd" aria-hidden="true"><span style="animation-delay:.43s">that</span></span>
+      <span class="wd mark" aria-hidden="true"><span style="animation-delay:.5s"><em>end diseases.</em><svg class="swoosh" viewBox="0 0 480 30" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="swoosh-grad" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#5EEAD4"/><stop offset=".55" stop-color="#34D399"/><stop offset="1" stop-color="#9BE15D"/></linearGradient></defs><path class="s1" pathLength="1" d="M5 21 C 80 29, 165 27, 245 21 S 395 10, 474 3"/><path class="s2" pathLength="1" d="M70 28 C 160 31, 270 27, 365 19"/></svg></span></span>
+    </h1>
+    <p class="intro fade" style="animation-delay:.75s">Global Health Research and Strategies (GHRS), LLC helps governments, funders, multilateral agencies and pharmaceutical companies answer three questions: What's coming? What's working? What is it worth?</p>
+    <div class="actions fade" style="animation-delay:.9s">
+      <a class="btn" href="https://calendly.com/info-ghrsllc" target="_blank" rel="noopener">Book a 30-minute scoping call <span class="ico ico--sm" aria-hidden="true"><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M220.24,132.24l-72,72a6,6,0,0,1-8.48-8.48L201.51,134H40a6,6,0,0,1,0-12H201.51L139.76,60.24a6,6,0,0,1,8.48-8.48l72,72A6,6,0,0,1,220.24,132.24Z"/></svg></span>
+      </a>
+      <a class="btn btn--ghost-light" href="#work">See our work</a>
+    </div>
+
+    <div class="figures fade" style="animation-delay:1.1s">
+      <div><b data-count="1.42" data-decimals="2" data-prefix="INR " data-delay="1300">INR 1.42</b><span>returned for every rupee invested in the Mandla elimination project</span></div>
+      <div><b data-count="22" data-delay="1400">22</b><span>Asia-Pacific countries in our malaria elimination review</span></div>
+      <div><b data-count="91" data-suffix="%" data-delay="1500">91%</b><span>fall in India's reported malaria cases, 1990–2022, analysed by our team</span></div>
+    </div>
+  </div>
+
+  <span class="scroll-cue" aria-hidden="true">Scroll<i></i></span>
+  <span class="credit">Photo: Unsplash</span>
+</section>
+
+
+<style>
+  .s-intro{padding-block:128px 112px}
+  @media (min-width:1024px){.s-intro{padding-block:168px 136px}}
+  .s-intro .statement{
+    font-family:var(--serif);font-weight:500;color:var(--ink);
+    font-size:clamp(1.7rem, 1.2rem + 2.2vw, 3rem);line-height:1.25;letter-spacing:-.015em;max-width:24em;
+  }
+  .s-intro .statement .w{transition:opacity .25s linear}
+
+  .proof{display:grid;gap:36px;margin-top:96px}
+  @media (min-width:900px){.proof{grid-template-columns:repeat(3,1fr);gap:48px}}
+  .proof article{position:relative;padding-top:26px}
+  .proof article::before{content:"";position:absolute;left:0;top:0;width:48px;height:3px;border-radius:2px;background:var(--lime)}
+  .proof article:nth-child(2)::before{background:var(--teal)}
+  .proof article:nth-child(3)::before{background:var(--green)}
+  .proof h3{font-size:var(--fs-lg);line-height:1.2}
+  .proof p{margin-top:12px}
+
+  .questions{margin-top:96px;display:grid;gap:14px}
+  @media (min-width:900px){.questions{grid-template-columns:repeat(3,1fr);gap:20px}}
+  .questions a{
+    position:relative;overflow:hidden;display:flex;flex-direction:column;gap:6px;
+    padding:30px 28px 28px;border-radius:var(--r-lg);text-decoration:none;
+    background:var(--surface);border:1px solid var(--line);
+    transition:border-color .35s var(--ease), transform .35s var(--ease), box-shadow .35s var(--ease);
+  }
+  .questions a::after{content:"";position:absolute;inset:auto 0 0 0;height:4px;background:var(--lime);transform:scaleX(0);transform-origin:left;transition:transform .5s var(--ease)}
+  .questions a:hover{transform:translateY(-4px);box-shadow:var(--shadow);border-color:transparent}
+  .questions a:hover::after{transform:scaleX(1)}
+  .questions .n{font-size:.8rem;font-weight:650;letter-spacing:.12em;text-transform:uppercase;color:var(--green)}
+  .questions .q{font-family:var(--serif);font-size:var(--fs-xl);color:var(--ink);font-weight:600;line-height:1.1}
+  .questions .go{margin-top:14px;display:inline-flex;align-items:center;gap:8px;font-weight:600;color:var(--ink-2);font-size:.95rem}
+  .questions .go .ico{transition:transform .3s var(--ease)}
+  .questions a:hover .go .ico{transform:translateX(4px)}
+
+  /* scroll-driven word band */
+  .band{margin-top:128px;overflow:hidden;border-block:1px solid var(--line);padding-block:28px}
+  .band .row{display:flex;gap:56px;white-space:nowrap;will-change:transform}
+  .band .row + .row{margin-top:10px}
+  .band span{font-family:var(--serif);font-weight:600;font-size:clamp(3rem,1.6rem + 6vw,7.5rem);line-height:1.05;letter-spacing:-.03em;color:var(--ink)}
+  .band .row:nth-child(2) span{color:transparent;-webkit-text-stroke:1.2px var(--green)}
+  .band i{display:inline-block;width:.18em;height:.18em;border-radius:50%;background:var(--lime);align-self:center;flex:none}
+  @media (prefers-reduced-motion:reduce){.band .row{transform:none!important}}
+</style>
+
+<section class="s-intro" id="about" aria-label="About GHRS">
+  <div class="container">
+    <p class="statement" data-scrolltext>We pair rigorous analytics with first-hand experience of running programs. The result is evidence that decision-makers can trust and act on, from the district health office to the ministry of health to the company boardroom.</p>
+
+    <div class="proof" data-stagger>
+      <article>
+        <h3>Proven in India's malaria elimination effort</h3>
+        <p>Our team built this kind of evidence for India's malaria elimination effort: we showed that every rupee invested in the Mandla Malaria Elimination Demonstration Project returned an estimated INR 1.42, and we forecast when India could reach zero indigenous cases.</p>
+      </article>
+      <article>
+        <h3>Leading a 22-country review</h3>
+        <p>Today we lead Shrinking the Malaria Map, a review of malaria elimination across 22 Asia-Pacific countries, and we bring the same rigour to public health and pharmaceutical decisions across India, the Asia-Pacific and beyond.</p>
+      </article>
+      <article>
+        <h3>Three questions, one standard</h3>
+        <p>Whether the client is a district health office, a ministry or a company boardroom, every engagement answers what's coming, what's working, and what it is worth.</p>
+      </article>
+    </div>
+
+    <div class="questions" data-stagger>
+      <a href="#forecast"><span class="n">Forecast</span><span class="q">What's coming?</span><span class="go">How we forecast <span class="ico ico--sm" aria-hidden="true"><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M220.24,132.24l-72,72a6,6,0,0,1-8.48-8.48L201.51,134H40a6,6,0,0,1,0-12H201.51L139.76,60.24a6,6,0,0,1,8.48-8.48l72,72A6,6,0,0,1,220.24,132.24Z"/></svg></span></span></a>
+      <a href="#evaluate"><span class="n">Evaluate</span><span class="q">What's working?</span><span class="go">How we evaluate <span class="ico ico--sm" aria-hidden="true"><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M220.24,132.24l-72,72a6,6,0,0,1-8.48-8.48L201.51,134H40a6,6,0,0,1,0-12H201.51L139.76,60.24a6,6,0,0,1,8.48-8.48l72,72A6,6,0,0,1,220.24,132.24Z"/></svg></span></span></a>
+      <a href="#value"><span class="n">Value</span><span class="q">What is it worth?</span><span class="go">How we value <span class="ico ico--sm" aria-hidden="true"><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M220.24,132.24l-72,72a6,6,0,0,1-8.48-8.48L201.51,134H40a6,6,0,0,1,0-12H201.51L139.76,60.24a6,6,0,0,1,8.48-8.48l72,72A6,6,0,0,1,220.24,132.24Z"/></svg></span></span></a>
+    </div>
+  </div>
+
+  <div class="band" aria-hidden="true">
+    <div class="row" data-marquee="0.35"><span>Forecast</span><i></i><span>Evaluate</span><i></i><span>Value</span><i></i><span>Advise</span><i></i><span>Forecast</span><i></i><span>Evaluate</span><i></i><span>Value</span><i></i><span>Advise</span></div>
+    <div class="row" data-marquee="-0.35" style="margin-left:-60%"><span>What's coming?</span><i></i><span>What's working?</span><i></i><span>What is it worth?</span><i></i><span>What's coming?</span><i></i><span>What's working?</span><i></i><span>What is it worth?</span></div>
+  </div>
+</section>
+
+
+<style>
+  .s-why-now{background:var(--forest);color:var(--on-dark-2);overflow:hidden}
+  .s-why-now .grid{display:grid}
+  @media (min-width:1024px){.s-why-now .grid{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);min-height:760px}}
+  .s-why-now .photo{position:relative;overflow:hidden;min-height:340px}
+  .s-why-now .photo .px{position:absolute;inset:-12% 0}
+  .s-why-now .photo img{width:100%;height:100%;object-fit:cover}
+  .s-why-now .photo::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg, transparent 60%, rgba(16,58,76,.9))}
+  @media (max-width:1023px){.s-why-now .photo::after{background:linear-gradient(0deg, rgba(16,58,76,1) 0%, transparent 50%)}}
+  .s-why-now .photo .credit{position:absolute;left:16px;bottom:12px;color:#fff;opacity:.75;z-index:1}
+  .s-why-now .body{padding:72px 20px 88px;align-self:center}
+  @media (min-width:768px){.s-why-now .body{padding:112px 64px 112px 56px}}
+  .s-why-now .eyebrow{color:var(--lime)}
+  .s-why-now h2{color:#fff;font-size:var(--fs-2xl);margin-top:16px}
+  .s-why-now h2 em{font-style:italic;font-weight:500;color:var(--lime)}
+  .s-why-now .body > p{margin-top:20px;font-size:var(--fs-md);line-height:1.65}
+  .threats{list-style:none;display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
+  .threats li{border:1px solid oklch(1 0 0 / .22);border-radius:999px;padding:9px 16px;font-size:.92rem;font-weight:550;color:#fff;display:inline-flex;align-items:center;gap:8px}
+  .verdict{margin-top:40px;padding-top:32px;border-top:1px solid oklch(1 0 0 / .18);font-family:var(--serif);font-size:var(--fs-xl);line-height:1.25;color:#fff;font-weight:500}
+  .verdict em{color:var(--lime)}
+</style>
+
+<section class="s-why-now" id="why-now" aria-labelledby="why-now-title">
+  <div class="grid">
+    <div class="photo">
+      <div class="px" data-parallax="0.12" data-scale="1.05">
+        <img src="https://images.unsplash.com/photo-1707943768453-7850f916ebde?w=1400&q=70&auto=format&fit=crop" alt="Close-up of a mosquito on human skin" loading="lazy" width="1400" height="1600">
+      </div>
+      <span class="credit">Photo: Unsplash</span>
+    </div>
+    <div class="body">
+      <span class="eyebrow">Why now</span>
+      <h2 id="why-now-title" data-reveal="mask"><span class="line"><span>Hard-won gains</span></span><span class="line"><span>are under threat.</span></span></h2>
+      <p data-reveal="up">Decades of investment have brought several diseases closer to elimination than ever before, but drug and insecticide resistance, climate change, conflict and tightening budgets threaten those gains.</p>
+      <ul class="threats" aria-label="Threats to recent gains" data-stagger>
+        <li>Drug resistance</li><li>Insecticide resistance</li><li>Climate change</li><li>Conflict</li><li>Tightening budgets</li>
+      </ul>
+      <p data-reveal="up">At the same time, new medicines, vaccines, diagnostics and digital tools compete for the same limited funding. Leaders must decide what to adopt, where to invest and what to stop, often with incomplete information and little time.</p>
+      <p class="verdict" data-reveal="up">Good evidence is what separates resources that save lives from resources that are wasted.</p>
+    </div>
+  </div>
+</section>
+
+
+<style>
+  .s-services{padding-block:136px 80px}
+  @media (min-width:1024px){.s-services{padding-block:168px 96px}}
+  .s-services .head{display:grid;gap:24px;align-items:end}
+  @media (min-width:1024px){.s-services .head{grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:64px}}
+
+  .svc-wrap{display:grid;gap:0;margin-top:72px}
+  @media (min-width:1024px){.svc-wrap{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:72px}}
+
+  /* pinned stage (desktop) */
+  .stage{display:none}
+  @media (min-width:1024px){
+    .stage{display:block;position:sticky;top:calc(var(--header-h) + 32px);height:calc(100vh - var(--header-h) - 64px);max-height:720px;align-self:start}
+  }
+  .stage .frame{position:relative;height:100%;border-radius:var(--r-lg);overflow:hidden;background:var(--forest)}
+  .stage img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.08);transition:opacity .8s var(--ease), transform 1.4s var(--ease)}
+  .stage .frame::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg, rgba(16,58,76,.88) 0%, rgba(16,58,76,.1) 55%)}
+  .stage .q{position:absolute;left:32px;right:32px;bottom:30px;z-index:1;color:#fff}
+  .stage .q span{display:block;font-family:var(--serif);font-size:var(--fs-2xl);line-height:1.05;font-weight:600;opacity:0;transform:translateY(20px);transition:opacity .5s var(--ease), transform .6s var(--ease);position:absolute;left:0;right:0;bottom:44px}
+  .stage .dots{position:absolute;left:0;bottom:0;display:flex;gap:8px}
+  .stage .dots i{width:28px;height:4px;border-radius:2px;background:oklch(1 0 0 / .3);transition:background .4s var(--ease), width .4s var(--ease)}
+  .stage .credit{position:absolute;right:14px;top:12px;color:#fff;opacity:.7;z-index:1}
+  .svc-wrap[data-active="1"] .stage img:nth-of-type(1),
+  .svc-wrap[data-active="2"] .stage img:nth-of-type(2),
+  .svc-wrap[data-active="3"] .stage img:nth-of-type(3),
+  .svc-wrap[data-active="4"] .stage img:nth-of-type(4){opacity:1;transform:none}
+  .svc-wrap[data-active="1"] .stage .q span:nth-child(1),
+  .svc-wrap[data-active="2"] .stage .q span:nth-child(2),
+  .svc-wrap[data-active="3"] .stage .q span:nth-child(3),
+  .svc-wrap[data-active="4"] .stage .q span:nth-child(4){opacity:1;transform:none}
+  .svc-wrap[data-active="1"] .dots i:nth-child(1),
+  .svc-wrap[data-active="2"] .dots i:nth-child(2),
+  .svc-wrap[data-active="3"] .dots i:nth-child(3),
+  .svc-wrap[data-active="4"] .dots i:nth-child(4){background:var(--lime);width:44px}
+
+  /* the four services */
+  .svc{padding-block:48px;border-top:1px solid var(--line)}
+  .svc:first-child{border-top:0;padding-top:0}
+  @media (min-width:1024px){.svc{min-height:78vh;display:flex;flex-direction:column;justify-content:center;padding-block:64px}}
+  .svc .m-img{border-radius:var(--r-lg);overflow:hidden;aspect-ratio:16/10;margin-bottom:28px}
+  .svc .m-img img{width:100%;height:100%;object-fit:cover}
+  @media (min-width:1024px){.svc .m-img{display:none}}
+  .svc .top{display:flex;align-items:center;gap:14px}
+  .svc .ask{font-weight:600;color:var(--teal-dark);font-size:.95rem}
+  .svc h3{font-size:var(--fs-2xl);margin-top:22px}
+  .svc .sub{margin-top:10px;font-size:var(--fs-md);color:var(--ink);font-weight:500}
+  .svc .txt{margin-top:18px}
+  .svc .txt p + p{margin-top:14px}
+  .svc .note{margin-top:22px;padding:18px 20px;border-radius:var(--r);background:var(--mint);color:var(--ink);font-weight:500}
+  .svc .tags{list-style:none;display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+  .svc .tags li{font-size:.85rem;font-weight:550;border:1px solid var(--line);padding:6px 12px;border-radius:999px;color:var(--ink-2)}
+</style>
+
+<section class="s-services" id="services" aria-labelledby="services-title">
+  <div class="container">
+    <div class="head">
+      <div>
+        <span class="eyebrow">What we do</span>
+        <h2 class="section-title" id="services-title" data-reveal="mask"><span class="line"><span>Four services.</span></span><span class="line"><span>One starting point:</span></span><span class="line"><span>your decision.</span></span></h2>
+      </div>
+      <p class="section-lead" data-reveal="up">GHRS offers four services. Each one starts with the decision our client needs to make and works backwards to the evidence required.</p>
+    </div>
+
+    <div class="svc-wrap" data-steps data-active="1">
+      <div class="stage" aria-hidden="true">
+        <div class="frame">
+          <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=1200&q=70&auto=format&fit=crop" alt="" loading="lazy">
+          <img src="https://images.unsplash.com/photo-1630959305790-4c956ce6c0b6?w=1200&q=70&auto=format&fit=crop" alt="" loading="lazy">
+          <img src="https://images.unsplash.com/photo-1708593337380-6f97a307696f?w=1200&q=70&auto=format&fit=crop" alt="" loading="lazy">
+          <img src="https://images.unsplash.com/photo-1641749572766-08a4c9dadebd?w=1200&q=70&auto=format&fit=crop" alt="" loading="lazy">
+          <div class="q">
+            <span>What's coming?</span><span>What's working?</span><span>What is it worth?</span><span>What should we do?</span>
+            <div class="dots"><i></i><i></i><i></i><i></i></div>
+          </div>
+          <span class="credit">Photos: Unsplash</span>
+        </div>
+      </div>
+
+      <div class="steps">
+        <article class="svc" id="forecast" data-step="1">
+          <div class="m-img"><img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=900&q=70&auto=format&fit=crop" alt="Data charts on a laptop screen" loading="lazy"></div>
+          <div class="top"><span class="ico" aria-hidden="true"><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M230,208a6,6,0,0,1-6,6H32a6,6,0,0,1-6-6V48a6,6,0,0,1,12,0V161.52l53.76-53.76a6,6,0,0,1,8.48,0L128,135.51,185.52,78H160a6,6,0,0,1,0-12h40a6,6,0,0,1,6,6v40a6,6,0,0,1-12,0V86.48l-61.76,61.76a6,6,0,0,1-8.48,0L96,120.49l-58,58V202H224A6,6,0,0,1,230,208Z"/></svg></span><span class="ask">What's coming?</span></div>
+          <h3>Forecast</h3>
+          <p class="sub">Disease trends and product demand</p>
+          <div class="txt">
+            <p>We integrate surveillance, survey, laboratory, climate, mobility and supply chain data to forecast where and when transmission is likely to rise, which populations are most at risk, and how demand for services and products will shift.</p>
+            <p>Our forecasts give programs the lead time to position commodities, deploy health workers and target prevention before cases surge, and help manufacturers plan launches and supply.</p>
+          </div>
+          <p class="note">Every model is validated against observed data and comes with a plain statement of how confident it is and why.</p>
+        </article>
+
+        <article class="svc" id="evaluate" data-step="2">
+          <div class="m-img"><img src="https://images.unsplash.com/photo-1630959305790-4c956ce6c0b6?w=900&q=70&auto=format&fit=crop" alt="A researcher looking through a microscope in a laboratory" loading="lazy"></div>
+          <div class="top"><span class="ico" aria-hidden="true"><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M232,122H221.8A94.13,94.13,0,0,0,134,34.2V24a6,6,0,0,0-12,0V34.2A94.13,94.13,0,0,0,34.2,122H24a6,6,0,0,0,0,12H34.2A94.13,94.13,0,0,0,122,221.8V232a6,6,0,0,0,12,0V221.8A94.13,94.13,0,0,0,221.8,134H232a6,6,0,0,0,0-12Zm-98,87.76V200a6,6,0,0,0-12,0v9.76A82.09,82.09,0,0,1,46.24,134H56a6,6,0,0,0,0-12H46.24A82.09,82.09,0,0,1,122,46.24V56a6,6,0,0,0,12,0V46.24A82.09,82.09,0,0,1,209.76,122H200a6,6,0,0,0,0,12h9.76A82.09,82.09,0,0,1,134,209.76ZM128,90a38,38,0,1,0,38,38A38,38,0,0,0,128,90Zm0,64a26,26,0,1,1,26-26A26,26,0,0,1,128,154Z"/></svg></span><span class="ask">What's working?</span></div>
+          <h3>Evaluate</h3>
+          <p class="sub">What works, where and for whom</p>
+          <div class="txt">
+            <p>GHRS measures the impact of vaccination, vector control, mass drug administration, screening and health system investments at the community, district, national and multi-country levels. We use rigorous designs suited to real-world programs.</p>
+            <p>For new medicines, vaccines and diagnostics, we generate real-world evidence on effectiveness, uptake and adherence after introduction.</p>
+          </div>
+          <ul class="tags" aria-label="Methods"><li>Quasi-experimental methods</li><li>Interrupted time series</li><li>Geospatial analysis</li><li>Transmission modelling</li></ul>
+          <p class="note">Our evaluations go beyond averages. We show where programs fall short and which communities are being left behind, so managers can adjust in real time, and funders can see that resources are well spent.</p>
+        </article>
+
+        <article class="svc" id="value" data-step="3">
+          <div class="m-img"><img src="https://images.unsplash.com/photo-1708593337380-6f97a307696f?w=900&q=70&auto=format&fit=crop" alt="Women sitting together in a village in India" loading="lazy"></div>
+          <div class="top"><span class="ico" aria-hidden="true"><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M224.56,103.81C213.43,97.75,198.47,93.39,182,91.34V84c0-12.12-9.58-23.1-27-30.93C139.16,45.93,118.2,42,96,42S52.84,45.93,37,53.07C19.58,60.9,10,71.88,10,84v40c0,12.12,9.58,23.1,27,30.93,10.49,4.72,23.21,8,37,9.73V172c0,12.12,9.58,23.1,27,30.93C116.84,210.07,137.8,214,160,214s43.16-3.93,59-11.07c17.39-7.83,27-18.81,27-30.93V132C246,121.35,238.39,111.34,224.56,103.81Zm-5.74,10.54C228.61,119.68,234,126,234,132c0,14.19-30.39,30-74,30a166.9,166.9,0,0,1-21.21-1.34A110.79,110.79,0,0,0,155,154.93c17.39-7.83,27-18.81,27-30.93V103.43C196.4,105.36,209.3,109.16,218.82,114.35ZM108.16,153.58c-3.92.27-8,.42-12.16.42-5.3,0-10.4-.24-15.28-.67a2.22,2.22,0,0,0-.37,0c-3.58-.33-7-.77-10.35-1.3V124.12A178,178,0,0,0,96,126a178,178,0,0,0,26-1.88V152c-4.34.69-8.91,1.22-13.69,1.56ZM170,105.89V124c0,9.54-13.75,19.8-36,25.51V121.85a115,115,0,0,0,21-6.92A66.2,66.2,0,0,0,170,105.89ZM96,54c43.61,0,74,15.81,74,30s-30.39,30-74,30S22,98.19,22,84,52.39,54,96,54ZM22,124V105.89a66.2,66.2,0,0,0,15,9,115,115,0,0,0,21,6.92v27.66C35.75,143.8,22,133.54,22,124Zm64,48v-6.28c3.3.18,6.63.28,10,.28q5.91,0,11.66-.37A123.17,123.17,0,0,0,122,169.84v27.67C99.75,191.8,86,181.54,86,172Zm48,28V172.1a177.84,177.84,0,0,0,26,1.9,178,178,0,0,0,26-1.88V200a170,170,0,0,1-52,0Zm64-2.49V169.85a115,115,0,0,0,21-6.92,66.2,66.2,0,0,0,15-9V172C234,181.54,220.25,191.8,198,197.51Z"/></svg></span><span class="ask">What is it worth?</span></div>
+          <h3>Value</h3>
+          <p class="sub">Return on investment, cost-effectiveness and budget impact</p>
+          <div class="txt">
+            <p>Every health investment competes for limited funding. GHRS quantifies what an intervention costs, what it returns, and the gap between current funding and what the goal requires.</p>
+            <p>Our team's cost-benefit analysis of the Mandla demonstration project and its macroeconomic analysis of the investment India needs to eliminate malaria are examples of this work (see <a class="text-link" href="#work">Selected work</a>).</p>
+            <p>For pharmaceutical and diagnostics companies, we build cost-effectiveness and budget impact models and the value evidence needed for market access in low- and middle-income countries.</p>
+          </div>
+        </article>
+
+        <article class="svc" id="advise" data-step="4">
+          <div class="m-img"><img src="https://images.unsplash.com/photo-1641749572766-08a4c9dadebd?w=900&q=70&auto=format&fit=crop" alt="A group of women standing together on a village road in India" loading="lazy"></div>
+          <div class="top"><span class="ico" aria-hidden="true"><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M128,26A102,102,0,1,0,230,128,102.12,102.12,0,0,0,128,26Zm0,192a90,90,0,1,1,90-90A90.1,90.1,0,0,1,128,218ZM173.32,74.63l-64,32a6,6,0,0,0-2.69,2.69l-32,64A6,6,0,0,0,80,182a6.06,6.06,0,0,0,2.68-.63l64-32a6,6,0,0,0,2.69-2.69l32-64a6,6,0,0,0-8.05-8.05Zm-33.79,64.9L93.42,162.58l23-46.11,46.11-23Z"/></svg></span><span class="ask">What should we do?</span></div>
+          <h3>Advise</h3>
+          <p class="sub">Strategy and policy</p>
+          <div class="txt">
+            <p>Evidence achieves its purpose only when it shapes policy and practice. GHRS turns findings into policy papers, technical briefs, investment cases and strategic plans written for their audience, whether a minister of health, a foundation board or a global technical committee.</p>
+            <p>We advise on national disease control and elimination strategies, priority-setting, program design, and readiness to introduce new products. We also prepare partners for funding applications and high-level meetings, design operational research, build monitoring, evaluation and learning frameworks, and review proposals and portfolios.</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<style>
+  .s-clients{background:var(--grey);padding-block:128px 0;overflow:hidden}
+  @media (min-width:1024px){.s-clients{padding-block:152px 0}}
+  .s-clients .groups{list-style:none;display:grid;gap:20px;margin-top:56px}
+  @media (min-width:900px){.s-clients .groups{grid-template-columns:repeat(3,1fr);gap:24px}}
+  .s-clients .groups li{
+    position:relative;background:var(--surface);border-radius:var(--r-lg);padding:34px 30px 36px;
+    border:1px solid var(--line);
+  }
+  .s-clients .groups h3{margin-top:24px;font-size:var(--fs-lg)}
+  .s-clients .groups p{margin-top:10px}
+
+  .ticker{margin-top:112px;border-top:1px solid var(--line);padding-block:36px 40px}
+  .ticker .lbl{font-size:.78rem;font-weight:650;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-3);text-align:center}
+  .ticker .rail{margin-top:22px;display:flex;overflow:hidden}
+  .ticker ul{list-style:none;display:flex;flex:none;gap:56px;padding-right:56px;align-items:center}
+  .ticker li{font-family:var(--serif);font-size:clamp(1.2rem,1rem + .8vw,1.7rem);color:var(--ink);white-space:nowrap;font-weight:500;display:flex;align-items:center;gap:56px}
+  .ticker li::after{content:"";width:8px;height:8px;border-radius:50%;background:var(--lime)}
+  @media (prefers-reduced-motion:no-preference){
+    .ticker ul{animation:tick 42s linear infinite}
+    .ticker .rail:hover ul{animation-play-state:paused}
+    @keyframes tick{to{transform:translateX(-100%)}}
+  }
+  @media (prefers-reduced-motion:reduce){.ticker .rail{flex-wrap:wrap;justify-content:center}.ticker ul[aria-hidden]{display:none}.ticker ul{flex-wrap:wrap;justify-content:center;gap:12px 32px}}
+</style>
+
+<section class="s-clients" id="clients" aria-labelledby="clients-title" data-nav="services">
+  <div class="container">
+    <div class="center">
+      <span class="eyebrow">Who we work with</span>
+      <h2 class="section-title" id="clients-title">From district office<br>to boardroom</h2>
+    </div>
+    <ul class="groups">
+      <li>
+        <span class="ico" aria-hidden="true"><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M24,102H50v68H32a6,6,0,0,0,0,12H224a6,6,0,0,0,0-12H206V102h26a6,6,0,0,0,3.14-11.11l-104-64a6,6,0,0,0-6.28,0l-104,64A6,6,0,0,0,24,102Zm38,0H98v68H62Zm84,0v68H110V102Zm48,68H158V102h36ZM128,39l82.8,51H45.2ZM246,208a6,6,0,0,1-6,6H16a6,6,0,0,1,0-12H240A6,6,0,0,1,246,208Z"/></svg></span>
+        <h3>Governments and national programs</h3>
+        <p>Forecasts, evaluations and strategies for disease control and elimination.</p>
+      </li>
+      <li>
+        <span class="ico" aria-hidden="true"><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M128,26A102,102,0,1,0,230,128,102.12,102.12,0,0,0,128,26Zm0,12a89.53,89.53,0,0,1,50,15.2V74a2,2,0,0,1-.48,1.31L155.35,101a2,2,0,0,1-1.25.68L122.63,106a2,2,0,0,1-1.44-.36l-.24-.16-19.7-12.89a14,14,0,0,0-19.71,3.64l-21,31.3a13.94,13.94,0,0,0-2.36,7.71L58,171.45a2,2,0,0,1-.9,1.66l-5,3.27A90,90,0,0,1,128,38ZM59.28,186.05l4.43-2.9A14,14,0,0,0,70,171.52l.21-36.23a2.05,2.05,0,0,1,.33-1.1l21-31.3a2,2,0,0,1,1.31-.86,2,2,0,0,1,1.52.35l.24.16,19.7,12.89a13.93,13.93,0,0,0,10,2.44l31.47-4.26a14,14,0,0,0,8.73-4.74l22.17-25.76A14,14,0,0,0,190,74V62.82a89.91,89.91,0,0,1,22.68,95.67l-18.4-16.82a14,14,0,0,0-14.82-2.6L149,151.73a14.11,14.11,0,0,0-8.48,10.89l-2.38,16.19a14,14,0,0,0,10.3,15.58L169.9,200a2.09,2.09,0,0,1,.91.53l4.18,4.18A89.86,89.86,0,0,1,59.28,186.05ZM184.9,197.68l-5.59-5.61a14,14,0,0,0-6.36-3.65l-21.46-5.63a2,2,0,0,1-1.47-2.23l2.39-16.19a2,2,0,0,1,1.21-1.56l30.45-12.66a2,2,0,0,1,2.12.37l21.36,19.54A90.79,90.79,0,0,1,184.9,197.68Z"/></svg></span>
+        <h3>Foundations and multilateral agencies</h3>
+        <p>Investment cases, portfolio reviews and independent evaluations.</p>
+      </li>
+      <li>
+        <span class="ico" aria-hidden="true"><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M215,41a51.28,51.28,0,0,0-72.5,0L41,142.5A51.26,51.26,0,0,0,113.49,215L215,113.5A51.31,51.31,0,0,0,215,41ZM105,206.5A39.26,39.26,0,0,1,49.48,151L96,104.49,151.52,160ZM206.52,105,160,151.51,104.48,96,151,49.5A39.26,39.26,0,0,1,206.52,105ZM188.26,83.76a6,6,0,0,1,0,8.48l-24,24a6,6,0,0,1-8.49-8.48l24-24A6,6,0,0,1,188.26,83.76Z"/></svg></span>
+        <h3>Pharmaceutical and diagnostics companies</h3>
+        <p>Demand forecasts, real-world evidence and value evidence for markets in India, Asia-Pacific, and around the world.</p>
+      </li>
+    </ul>
+  </div>
+
+  <div class="ticker">
+    <p class="lbl">Institutions involved in our team's work</p>
+    <div class="rail">
+      <ul>
+        <li>World Health Organization</li><li>RBM Partnership to End Malaria</li><li>Asia Pacific Leaders Malaria Alliance</li><li>Indian Council of Medical Research</li><li>Government of Madhya Pradesh</li><li>FDEC India</li><li>Medicines for Malaria Venture</li>
+      </ul>
+      <ul aria-hidden="true">
+        <li>World Health Organization</li><li>RBM Partnership to End Malaria</li><li>Asia Pacific Leaders Malaria Alliance</li><li>Indian Council of Medical Research</li><li>Government of Madhya Pradesh</li><li>FDEC India</li><li>Medicines for Malaria Venture</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+
+<style>
+  .s-where{padding-block:136px}
+  @media (min-width:1024px){.s-where{padding-block:168px}}
+  .s-where .grid{display:grid;gap:44px;align-items:center}
+  @media (min-width:1024px){.s-where .grid{grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:64px}}
+  .s-where .section-lead{font-size:var(--fs-base)}
+
+  .legend{list-style:none;display:grid;gap:12px;margin-top:28px}
+  .legend li{display:flex;gap:12px;align-items:flex-start}
+  .legend i{flex:none;width:16px;height:16px;border-radius:5px;margin-top:4px}
+  .legend b{color:var(--ink)}
+  .stat-row{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:32px}
+  .stat-row div{background:var(--mint);border-radius:var(--r);padding:16px 14px}
+  .stat-row b{display:block;font-family:var(--serif);font-size:var(--fs-xl);line-height:1;color:var(--ink);font-weight:600;letter-spacing:-.02em}
+  .stat-row span{display:block;margin-top:6px;font-size:.85rem}
+
+  .map-card{position:relative;background:var(--teal-tint);border-radius:var(--r-lg);padding:12px;box-shadow:var(--shadow-sm);overflow:hidden}
+  .map-card svg{width:100%;height:auto;overflow:hidden;border-radius:calc(var(--r-lg) - 8px)}
+  .map-card .country{fill:#D5E9EE;stroke:var(--teal-tint);stroke-width:.6}
+  .map-card .country.region{fill:#7DD3E8}
+  .map-card .country.india{fill:#059669}
+  .map-card .pin{fill:var(--lime);stroke:#fff;stroke-width:2.5}
+  .map-card .pulse{fill:none;stroke:var(--lime);stroke-width:2.5;transform-box:fill-box;transform-origin:center}
+  @media (prefers-reduced-motion:no-preference){.map-card .pulse{animation:pulse 2.4s ease-out infinite}}
+  @keyframes pulse{0%{transform:scale(1);opacity:.9}100%{transform:scale(3.2);opacity:0}}
+  .map-card .label{font-family:var(--sans);font-size:14px;font-weight:700;fill:var(--ink)}
+  .map-card .label-bg{fill:#fff;opacity:.92}
+  @media (prefers-reduced-motion:no-preference){
+    .map-card.animate .country{opacity:0;transition:opacity .6s ease-out}
+    .map-card.animate .country.india{transition:opacity .6s ease-out, fill .8s ease-out}
+    .map-card.animate .pin,.map-card.animate .label,.map-card.animate .label-bg{opacity:0;transform:translateY(-18px);transform-box:fill-box;transition:opacity .4s ease-out, transform .55s cubic-bezier(.23,1,.32,1)}
+    .map-card.animate.go .country{opacity:1}
+    .map-card.animate.go .pin,.map-card.animate.go .label,.map-card.animate.go .label-bg{opacity:1;transform:none;transition-delay:1.3s}
+    .map-card.animate:not(.go) .pulse{display:none}
+  }
+  .map-card .fallback{padding:40px 20px;text-align:center}
+  .map-note{margin-top:10px;font-size:.8rem;color:var(--ink-3);text-align:right}
+</style>
+
+<section class="s-where" id="where" aria-labelledby="where-title" data-nav="work">
+  <div class="container grid">
+    <div>
+      <span class="eyebrow">Where we work</span>
+      <h2 class="section-title" id="where-title" data-reveal="mask"><span class="line"><span>From a single district</span></span><span class="line"><span>to a whole region</span></span></h2>
+      <p class="section-lead" data-reveal="up">Our team's work spans India and the Asia-Pacific: the Mandla malaria elimination project in Madhya Pradesh, national analyses for India, and a GHRS-led review of malaria elimination across 22 Asia-Pacific countries.</p>
+      <ul class="legend" data-stagger>
+        <li><i style="background:#059669"></i><span><b>India:</b> national forecasting and investment analyses</span></li>
+        <li><i style="background:var(--lime)"></i><span><b>Mandla, Madhya Pradesh:</b> elimination demonstration project, 1.2 million people</span></li>
+        <li><i style="background:#7DD3E8"></i><span><b>Asia-Pacific:</b> Shrinking the Malaria Map review</span></li>
+      </ul>
+      <div class="stat-row" data-stagger>
+        <div><b data-count="22">22</b><span>countries</span></div>
+        <div><b data-count="110" data-suffix="+">110+</b><span>authors</span></div>
+        <div><b data-count="40">40</b><span>institutions</span></div>
+      </div>
+    </div>
+
+    <div data-reveal="up">
+      <div class="map-card" id="ghrs-map" role="img" aria-label="Map of the Asia-Pacific region with India highlighted and Mandla in Madhya Pradesh marked.">
+        <p class="fallback">Loading map...</p>
+      </div>
+      <p class="map-note">Map shading shows the wider Asia-Pacific region.</p>
+    </div>
+  </div>
+</section>
+
+<script src="https://cdn.jsdelivr.net/npm/d3-array@3" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/d3-geo@3" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/topojson-client@3" defer></script>
+<script defer>
+window.addEventListener('DOMContentLoaded', function () {
+  var box = document.getElementById('ghrs-map');
+  if (!box) return;
+  var REGION = ['356','586','050','524','064','144','104','764','418','116','704','458','360','608','626','096','156','410','408','598','090','548','036','554','242'];
+  var INDIA = '356';
+  var MANDLA = [80.37, 22.6];
+
+  function fail() { box.innerHTML = '<p class="fallback">The map could not load. Our work spans India and 22 Asia-Pacific countries.</p>'; }
+  if (!window.d3 || !window.topojson) { fail(); return; }
+
+  fetch('https://cdn.jsdelivr.net/npm/world-atlas@2/countries-110m.json')
+    .then(function (r) { return r.json(); })
+    .then(function (world) {
+      var all = topojson.feature(world, world.objects.countries).features;
+      var region = all.filter(function (f) { return REGION.indexOf(f.id) > -1; });
+      var W = 800, H = 620;
+      var fitTo = { type: 'FeatureCollection', features: region.filter(function (f) { return ['554','242'].indexOf(f.id) < 0; }) };
+      var proj = d3.geoMercator().fitExtent([[16, 16], [W - 16, H - 16]], fitTo);
+      var path = d3.geoPath(proj);
+      var ns = 'http://www.w3.org/2000/svg';
+      var svg = document.createElementNS(ns, 'svg');
+      svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
+      svg.setAttribute('aria-hidden', 'true');
+      all.forEach(function (f) {
+        var d = path(f); if (!d) return;
+        var p = document.createElementNS(ns, 'path');
+        p.setAttribute('d', d);
+        p.setAttribute('class', 'country' + (f.id === INDIA ? ' india' : REGION.indexOf(f.id) > -1 ? ' region' : ''));
+        svg.appendChild(p);
+      });
+      var xy = proj(MANDLA);
+      var pulse = document.createElementNS(ns, 'circle');
+      pulse.setAttribute('cx', xy[0]); pulse.setAttribute('cy', xy[1]); pulse.setAttribute('r', 8); pulse.setAttribute('class', 'pulse');
+      var pin = document.createElementNS(ns, 'circle');
+      pin.setAttribute('cx', xy[0]); pin.setAttribute('cy', xy[1]); pin.setAttribute('r', 8); pin.setAttribute('class', 'pin');
+      var bg = document.createElementNS(ns, 'rect');
+      bg.setAttribute('x', xy[0] + 16); bg.setAttribute('y', xy[1] - 16); bg.setAttribute('width', 76); bg.setAttribute('height', 28); bg.setAttribute('rx', 8); bg.setAttribute('class', 'label-bg');
+      var t = document.createElementNS(ns, 'text');
+      t.setAttribute('x', xy[0] + 26); t.setAttribute('y', xy[1] + 3); t.setAttribute('class', 'label'); t.textContent = 'Mandla';
+      [pulse, pin, bg, t].forEach(function (n) { svg.appendChild(n); });
+      box.innerHTML = ''; box.appendChild(svg);
+
+      /* stage: countries appear outward from India, then Mandla drops in */
+      var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (!reduce && 'IntersectionObserver' in window) {
+        var centre = proj([79, 22]);
+        svg.querySelectorAll('.country').forEach(function (p) {
+          var b = p.getBBox();
+          var dx = b.x + b.width / 2 - centre[0], dy = b.y + b.height / 2 - centre[1];
+          p.style.transitionDelay = Math.min(1100, Math.sqrt(dx * dx + dy * dy) * 1.6) + 'ms';
+        });
+        box.classList.add('animate');
+        var seen = new IntersectionObserver(function (en) {
+          if (en[0].isIntersecting) { box.classList.add('go'); seen.disconnect(); }
+        }, { threshold: 0.3 });
+        seen.observe(box);
+      }
+    })
+    .catch(fail);
+});
+</script>
+
+
+<style>
+  .s-work{background:var(--forest);color:var(--on-dark-2);padding-top:136px}
+  @media (min-width:1024px){.s-work{padding-top:168px}}
+  .s-work .eyebrow{color:var(--lime)}
+  .s-work .section-title{color:#fff}
+  .s-work .head{display:grid;gap:24px;align-items:end}
+  @media (min-width:1024px){.s-work .head{grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:64px}}
+  .s-work .head p{font-size:var(--fs-md)}
+
+  /* ---------- featured ---------- */
+  .feature{margin-top:64px;display:grid;border-top:1px solid oklch(1 0 0 / .16);padding-top:48px;gap:40px}
+  @media (min-width:1024px){.feature{grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:64px}}
+  .feature .img{position:relative;min-height:340px;overflow:hidden;border-radius:var(--r-lg)}
+  .feature .img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+  .feature .img .credit{position:absolute;right:14px;bottom:10px;color:#fff;opacity:.75;z-index:1}
+  .feature .meta{font-size:.82rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--lime)}
+  .feature h3{color:#fff;font-size:var(--fs-2xl);margin-top:10px}
+  .feature p{margin-top:16px}
+  .feature em{color:#fff}
+  .fstats{display:grid;grid-template-columns:repeat(2,1fr);margin-top:32px;border-top:1px solid oklch(1 0 0 / .16)}
+  @media (min-width:640px){.fstats{grid-template-columns:repeat(4,1fr)}}
+  .fstats div{padding:18px 16px 4px 0}
+  .fstats b{display:block;font-family:var(--serif);font-size:2.4rem;line-height:1;font-weight:600;color:#fff}
+  .fstats span{display:block;font-size:.85rem;margin-top:6px}
+  .partners{margin-top:24px;font-size:.92rem}
+  .partners b{color:#fff;font-weight:600}
+  .status{margin-top:12px;font-size:.92rem;color:#fff}
+
+  /* ---------- data story ---------- */
+  .story{margin-top:120px;border-top:1px solid oklch(1 0 0 / .16)}
+  .story-head{display:flex;align-items:baseline;justify-content:space-between;gap:24px;padding-top:28px}
+  .story-head h3{color:#fff;font-size:var(--fs-xl)}
+  .story-head p{font-size:.9rem}
+  .chapter{display:grid;gap:32px;padding-block:56px;border-bottom:1px solid oklch(1 0 0 / .12)}
+  .chapter:last-child{border-bottom:0}
+  @media (min-width:1024px){
+    .chapter{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:72px;min-height:150vh;padding-block:0}
+    .chapter .copy{padding-block:18vh 30vh}
+    .chapter .viz-wrap{position:sticky;top:calc(var(--header-h) + 6vh);height:calc(100vh - var(--header-h) - 12vh);display:flex;align-items:center}
+  }
+  .chapter .kicker{font-size:.82rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--lime)}
+  .chapter h4{font-family:var(--serif);color:#fff;font-weight:600;font-size:var(--fs-2xl);line-height:1.08;margin-top:12px}
+  .chapter .copy p{margin-top:18px;font-size:var(--fs-md);line-height:1.65}
+  .chapter .cite{font-size:.88rem;font-style:italic;color:#A5E3F0;margin-top:28px}
+
+  .viz{width:100%;background:var(--forest-2);border-radius:var(--r-lg);padding:32px 28px;color:var(--on-dark-2)}
+  @media (min-width:768px){.viz{padding:44px 44px}}
+  .viz .big{font-family:var(--serif);font-weight:600;color:var(--lime);font-size:clamp(3.6rem,2rem + 6vw,7.5rem);line-height:.9;letter-spacing:-.03em}
+  .viz .big-lbl{margin-top:12px;font-size:1rem;color:#fff;max-width:26ch}
+  .viz .rows{margin-top:36px;display:grid;gap:18px}
+  .viz .row .lbl{display:flex;justify-content:space-between;gap:16px;font-size:.92rem;margin-bottom:8px}
+  .viz .row .lbl b{color:#fff;font-weight:600}
+  .viz .track{height:14px;border-radius:7px;background:oklch(1 0 0 / .1);overflow:hidden}
+  .viz .fill{height:100%;border-radius:7px;transform-origin:left;background:#7DD3E8}
+  .viz .fill.lime{background:var(--lime)}
+  .viz .fill.teal{background:var(--teal)}
+  .viz .aside{margin-top:28px;padding-top:20px;border-top:1px solid oklch(1 0 0 / .14);display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  .viz .aside b{display:block;font-family:var(--serif);font-size:1.9rem;line-height:1;color:#fff;font-weight:600}
+  .viz .aside span{display:block;font-size:.85rem;margin-top:6px}
+  .viz svg{display:block;width:100%;height:auto;margin-top:28px}
+  .viz svg text{font-family:var(--sans);font-size:13px;fill:var(--on-dark-2)}
+  .viz svg .strong{fill:#fff;font-weight:600}
+
+  /* scrubbed states: --p goes 0 to 1 as you scroll through the chapter */
+  .chapter{--p:1}
+  .viz .shrink{transform:scaleX(calc(1 - var(--p) * .916))}       /* 2,304 to 193 a year */
+  .viz .grow{transform:scaleX(var(--p))}
+  .viz .grow-271{transform:scaleX(calc(var(--p) * .271))}           /* 53.2 of 196.2 */
+  .viz .grow-846{transform:scaleX(calc(var(--p) * .846))}           /* 3.18 of 3.76 */
+  .viz .late{opacity:clamp(0, calc(var(--p) * 5 - 4), 1)}           /* appears near the end */
+</style>
+
+<section class="s-work" id="work" aria-labelledby="work-title">
+  <div class="container">
+    <div class="head">
+      <div>
+        <span class="eyebrow">Selected work</span>
+        <h2 class="section-title" id="work-title" data-reveal="mask"><span class="line"><span>Malaria elimination,</span></span><span class="line"><span>measured and valued.</span></span></h2>
+      </div>
+      <p data-reveal="up">From a single forested district in Madhya Pradesh to a 22-country review, our team's recent work shows what it takes to end malaria, and what it is worth.</p>
+    </div>
+
+    <article class="feature">
+      <div class="img" data-reveal="wipe">
+        <img src="https://images.unsplash.com/photo-1758656803198-eeea35110219?w=1200&q=70&auto=format&fit=crop" alt="Microscope view of red blood cells" loading="lazy" width="1200" height="1000">
+        <span class="credit">Photo: Unsplash</span>
+      </div>
+      <div class="body">
+        <p class="meta">GHRS-led | Asia-Pacific</p>
+        <h3 data-reveal="mask"><span class="line"><span>Shrinking the Malaria Map</span></span></h3>
+        <p data-reveal="up"><em>From Shrinking to Eliminating Malaria in the Asia-Pacific: Towards a Malaria-free World</em> is a GHRS-led follow-up to the 2019 Lancet Commission on Malaria Eradication and the WHO malaria eradication report. Led by Dr. Altaf Lal, a former Lancet commissioner, it unites 110+ authors from 40 institutions in 22 countries.</p>
+        <p data-reveal="up">Its ten chapters use surveillance data, country analyses and forecasts to 2050 to outline what the Asia-Pacific needs to become the next malaria-free region.</p>
+        <div class="fstats" data-stagger>
+          <div><b data-count="22">22</b><span>countries</span></div>
+          <div><b data-count="110" data-suffix="+">110+</b><span>authors</span></div>
+          <div><b data-count="40">40</b><span>institutions</span></div>
+          <div><b data-count="10">10</b><span>chapters</span></div>
+        </div>
+        <p class="partners">With authors from <b>WHO</b>, the <b>RBM Partnership to End Malaria</b>, the <b>Asia Pacific Leaders Malaria Alliance</b>, <b>FDEC India</b> and <b>Medicines for Malaria Venture</b>.</p>
+        <p class="status">Submission planned for early 2028.</p>
+      </div>
+    </article>
+
+    <div class="story" data-story>
+      <div class="story-head"><h3>Case studies</h3><p>Scroll through each study: the charts follow your scroll.</p></div>
+
+      <!-- CASE 1: Mandla -->
+      <article class="chapter">
+        <div class="copy">
+          <p class="kicker">Mandla, India | 2017–2021</p>
+          <h4>The return on eliminating malaria in Mandla</h4>
+          <p>The Mandla Malaria Elimination Demonstration Project was a public-private partnership of the Indian Council of Medical Research, the Government of Madhya Pradesh and FDEC India, covering 1.2 million people in a forested, largely tribal district.</p>
+          <p>Members of our team led its operations and epidemiology and later evaluated its returns. Reported cases fell from an average of 2,304 a year (2001–2016) to 193 a year (2017–2023), an estimated 86% reduction compared with similar districts.</p>
+          <p>For an additional USD 0.45 (INR 37) per person per year, the project returned an estimated INR 1.42 for every rupee invested: a 42% annual return, or 138% over 2017–2023.</p>
+          <p class="cite">Singh, Rajvanshi et al., Malaria Journal, in press.</p>
+        </div>
+        <div class="viz-wrap">
+          <figure class="viz" aria-label="Reported malaria cases in Mandla fell from 2,304 a year to 193 a year, an estimated 86 percent reduction compared with similar districts.">
+            <div class="big" data-scrub="0|86|0||%">86%</div>
+            <p class="big-lbl">estimated reduction in malaria compared with similar districts</p>
+            <div class="rows">
+              <div class="row"><div class="lbl"><span>Reported cases a year, 2001–2016</span><b>2,304</b></div><div class="track"><div class="fill"></div></div></div>
+              <div class="row"><div class="lbl"><span>Reported cases a year, 2017–2023</span><b data-scrub="2304|193|0|||sep">193</b></div><div class="track"><div class="fill lime shrink"></div></div></div>
+            </div>
+            <div class="aside">
+              <div><b data-scrub="0|1.42|2|INR |">INR 1.42</b><span>returned for every rupee invested</span></div>
+              <div><b data-scrub="0|1.2|1||M">1.2M</b><span>people covered</span></div>
+            </div>
+          </figure>
+        </div>
+      </article>
+
+      <!-- CASE 2: India forecast -->
+      <article class="chapter">
+        <div class="copy">
+          <p class="kicker">India | 1990–2030</p>
+          <h4>Forecasting India's path to malaria elimination</h4>
+          <p>Our team analyzed India's malaria cases from 1990 to 2022, measured the effect of each major policy and commodity change, and forecast the trend to 2030.</p>
+          <p>Reported cases fell by 91% over the period, and if progress holds, the models project zero indigenous cases around 2027–2028.</p>
+          <p class="cite">Singh, Rajvanshi et al., Malaria Journal, 2024.</p>
+        </div>
+        <div class="viz-wrap">
+          <figure class="viz" aria-label="India's reported malaria cases fell 91 percent from 1990 to 2022; models project zero indigenous cases around 2027 to 2028.">
+            <div class="big" data-scrub="0|91|0|−|%">−91%</div>
+            <p class="big-lbl">change in India's reported malaria cases, 1990–2022</p>
+            <svg viewBox="0 0 400 200" aria-hidden="true">
+              <line x1="0" y1="170" x2="400" y2="170" stroke="oklch(1 0 0 / .18)" stroke-width="1.5"/>
+              <path data-scrub-path d="M12 24 C 70 32, 110 64, 160 92 S 245 146, 290 152" fill="none" stroke="#0891B2" stroke-width="5" stroke-linecap="round"/>
+              <path class="late" d="M290 152 C 318 158, 340 165, 368 170" fill="none" stroke="#5EEAD4" stroke-width="5" stroke-linecap="round" stroke-dasharray="2 10"/>
+              <circle cx="12" cy="24" r="6" fill="#0891B2"/>
+              <circle class="late" cx="368" cy="170" r="8" fill="rgba(16,58,76,1)" stroke="#5EEAD4" stroke-width="3.5"/>
+              <text x="24" y="20" class="strong">1990</text>
+              <text x="250" y="136" class="strong late">2022</text>
+              <text x="400" y="194" text-anchor="end" class="late">Zero indigenous cases, around 2027–28</text>
+              <text x="0" y="194">Schematic, not to scale</text>
+            </svg>
+          </figure>
+        </div>
+      </article>
+
+      <!-- CASE 3: Cost of finishing the job -->
+      <article class="chapter">
+        <div class="copy">
+          <p class="kicker">India | Macroeconomic analysis</p>
+          <h4>The cost of finishing the job in India</h4>
+          <p>Our macroeconomic analysis found that India spends about USD 0.07 (INR 6) per person a year on malaria (USD 53.2 million, or INR 4,451 million, in 2024), against an estimated USD 196.2 million (INR 16,414 million) a year needed for elimination.</p>
+          <p>Fully funding the national strategic plan would return an estimated 3.18 times the investment, and an intensified approach modeled on Mandla, Sri Lanka and Bhutan would return 3.76 times and bring India close to elimination by 2030. The study was presented at the ASTMH 2026 Annual Meeting.</p>
+          <p class="cite">Singh, Rajvanshi et al., preprint, Research Square.</p>
+        </div>
+        <div class="viz-wrap">
+          <figure class="viz" aria-label="India spent USD 53.2 million on malaria in 2024 against USD 196.2 million needed a year; returns of 3.18 and 3.76 times the investment.">
+            <div class="big" data-scrub="0|3.76|2||×">3.76×</div>
+            <p class="big-lbl">estimated return from an intensified, Mandla-style approach</p>
+            <div class="rows">
+              <div class="row"><div class="lbl"><span>Spent on malaria in 2024, USD million</span><b data-scrub="0|53.2|1">53.2</b></div><div class="track"><div class="fill grow-271"></div></div></div>
+              <div class="row"><div class="lbl"><span>Needed each year for elimination, USD million</span><b data-scrub="0|196.2|1">196.2</b></div><div class="track"><div class="fill lime grow"></div></div></div>
+            </div>
+            <div class="aside">
+              <div><b data-scrub="0|3.18|2||×">3.18×</b><span>return from fully funding the national plan</span></div>
+              <div><b data-scrub="0|0.07|2|USD |">USD 0.07</b><span>spent per person a year</span></div>
+            </div>
+          </figure>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+
+<style>
+  .s-pubs{padding-block:144px 136px}
+  @media (min-width:1024px){.s-pubs{padding-block:176px 160px}}
+  .s-pubs .head{display:grid;gap:24px;align-items:end}
+  @media (min-width:1024px){.s-pubs .head{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:64px}}
+
+  .pubs{list-style:none;margin-top:64px;border-top:1px solid var(--ink)}
+  .pubs li{position:relative;display:grid;gap:10px 40px;padding:30px 0 32px;border-bottom:1px solid var(--line)}
+  @media (min-width:900px){.pubs li{grid-template-columns:140px minmax(0,1fr) 220px;align-items:baseline;padding:34px 0 36px}}
+  .pubs .yr{font-family:var(--serif);font-size:1.6rem;font-weight:600;color:var(--ink);line-height:1}
+  .pubs .type{display:block;font-size:.8rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--green);margin-bottom:8px}
+  .pubs h3{font-size:var(--fs-lg);line-height:1.25;font-weight:600}
+  .pubs .by{margin-top:8px;font-size:.95rem}
+  .pubs .venue{font-size:.95rem;color:var(--ink)}
+  .pubs .venue small{display:block;color:var(--ink-3);font-size:.85rem;margin-top:4px}
+</style>
+
+<section class="s-pubs" id="research" aria-labelledby="pubs-title">
+  <div class="container">
+    <div class="head">
+      <div>
+        <span class="eyebrow">Research and publications</span>
+        <h2 class="section-title" id="pubs-title" data-reveal="mask"><span class="line"><span>The studies behind</span></span><span class="line"><span>our work</span></span></h2>
+      </div>
+      <p class="section-lead" data-reveal="up">We publish our methods and disclose our funders. These are the studies behind the work on this page.</p>
+    </div>
+
+    <ol class="pubs" data-stagger>
+      <li>
+        <span class="yr">2024</span>
+        <div>
+          <span class="type">Journal article</span>
+          <h3>Malaria in India, 1990–2022: the effect of policy and commodity changes, and a forecast to 2030</h3>
+          <p class="by">Singh, Rajvanshi et al.</p>
+        </div>
+        <p class="venue">Malaria Journal<small>Published 2024</small></p>
+      </li>
+      <li>
+        <span class="yr">In press</span>
+        <div>
+          <span class="type">Journal article</span>
+          <h3>Costs and returns of the Mandla Malaria Elimination Demonstration Project, Madhya Pradesh</h3>
+          <p class="by">Singh, Rajvanshi et al.</p>
+        </div>
+        <p class="venue">Malaria Journal<small>In press</small></p>
+      </li>
+      <li>
+        <span class="yr">2026</span>
+        <div>
+          <span class="type">Preprint and conference presentation</span>
+          <h3>The investment India needs to eliminate malaria: a macroeconomic analysis</h3>
+          <p class="by">Singh, Rajvanshi et al.</p>
+        </div>
+        <p class="venue">Research Square (preprint)<small>Presented at the ASTMH 2026 Annual Meeting</small></p>
+      </li>
+      <li>
+        <span class="yr">2028</span>
+        <div>
+          <span class="type">GHRS-led report, in preparation</span>
+          <h3>From Shrinking to Eliminating Malaria in the Asia-Pacific: Towards a Malaria-free World</h3>
+          <p class="by">Led by Dr. Altaf Lal, with 110+ authors from 40 institutions in 22 countries</p>
+        </div>
+        <p class="venue">Submission planned<small>Early 2028</small></p>
+      </li>
+    </ol>
+  </div>
+</section>
+
+
+<style>
+  .s-why{padding-block:144px 128px}
+  @media (min-width:1024px){.s-why{padding-block:176px 160px}}
+  .s-why .grid{display:grid;gap:48px}
+  @media (min-width:1024px){.s-why .grid{grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:80px}}
+  @media (min-width:1024px){.s-why .side{position:sticky;top:calc(var(--header-h) + 48px);align-self:start}}
+  .s-why .side .section-lead{font-size:var(--fs-base)}
+  .s-why .side .btn{margin-top:32px}
+
+  .strengths{list-style:none;border-top:1px solid var(--ink)}
+  .strengths li{display:grid;gap:10px;padding:36px 0 38px;border-bottom:1px solid var(--line)}
+  @media (min-width:700px){.strengths li{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:40px}}
+  .strengths h3{font-size:var(--fs-xl);line-height:1.1;transition:color .5s var(--ease)}
+  .strengths p{font-size:var(--fs-md);line-height:1.6;transition:color .5s var(--ease)}
+  @media (prefers-reduced-motion:no-preference){
+    .js .strengths li h3{color:#8AA4B0}
+    .js .strengths li p{color:#8AA4B0}
+    .js .strengths li.is-on h3{color:var(--ink)}
+    .js .strengths li.is-on p{color:var(--ink-2)}
+  }
+</style>
+
+<section class="s-why" id="why-ghrs" aria-labelledby="why-title">
+  <div class="container grid">
+    <div class="side">
+      <span class="eyebrow">Why GHRS</span>
+      <h2 class="section-title" id="why-title" data-reveal="mask"><span class="line"><span>What sets us apart</span></span></h2>
+      <p class="section-lead" data-reveal="up">Advanced analytics, combined with the judgment of people who have done the work on the ground.</p>
+      <a class="btn" href="https://calendly.com/info-ghrsllc" target="_blank" rel="noopener">Book a scoping call</a>
+    </div>
+
+    <ol class="strengths" data-lightlist>
+      <li>
+        <h3>Experience that cannot be modeled</h3>
+        <p>GHRS pairs advanced analytics with the judgment of people who have led programs, run studies and negotiated policy. We know which assumptions are fragile and which findings will hold up in the real world.</p>
+      </li>
+      <li>
+        <h3>Analysis built for decisions</h3>
+        <p>Our outputs are concise, timely, clear about uncertainty and written for the people who must act on them.</p>
+      </li>
+      <li>
+        <h3>From community to country to global</h3>
+        <p>We can follow an intervention from its effect in a single district to its implications for national strategy and global policy.</p>
+      </li>
+      <li>
+        <h3>Independence and integrity</h3>
+        <p>We report what the data show, even when the findings are unexpected or inconvenient.</p>
+      </li>
+      <li>
+        <h3>Senior depth, small-firm speed</h3>
+        <p>Clients work directly with senior experts, without the overhead and delays of large institutions.</p>
+      </li>
+    </ol>
+  </div>
+</section>
+
+
+<style>
+  .s-team{background:var(--grey);padding-block:144px 152px}
+  @media (min-width:1024px){.s-team{padding-block:168px 176px}}
+  .s-team .head{display:grid;gap:24px;align-items:end}
+  @media (min-width:1024px){.s-team .head{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:64px}}
+
+  .person{margin-top:72px;display:grid;gap:32px;padding-top:40px;border-top:1px solid var(--ink)}
+  @media (min-width:900px){.person{grid-template-columns:auto minmax(0,1fr) minmax(0,1fr);gap:48px;align-items:center}}
+  .person .avatar{
+    width:168px;height:168px;border-radius:50%;object-fit:cover;object-position:50% 30%;
+    border:4px solid #fff;box-shadow:0 0 0 2px var(--teal), 0 18px 36px -18px rgba(22,78,99,.5);
+    display:grid;place-items:center;font-family:var(--serif);font-weight:600;font-size:2.6rem;color:#fff;background:var(--forest);
+  }
+  .person .role{font-size:.82rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--green)}
+  .person h3{font-size:var(--fs-2xl);margin-top:8px}
+  .person .bio{font-size:var(--fs-md);line-height:1.6}
+
+  .how{margin-top:112px;display:grid;gap:0;background:var(--surface);border-radius:var(--r-lg);overflow:hidden}
+  @media (min-width:1024px){.how{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr)}}
+  .how .photo{position:relative;min-height:340px;overflow:hidden}
+  .how .photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+  .how .photo .credit{position:absolute;left:14px;bottom:10px;color:#fff;opacity:.8;z-index:1}
+  .how .body{padding:44px 28px 48px}
+  @media (min-width:768px){.how .body{padding:64px 56px}}
+  .how h3{font-size:var(--fs-2xl)}
+  .how .body > p{margin-top:18px;font-size:var(--fs-md)}
+  .commit{list-style:none;margin-top:28px;border-top:1px solid var(--line)}
+  .commit li{display:flex;gap:14px;align-items:center;padding:14px 0;border-bottom:1px solid var(--line);font-weight:550;color:var(--ink)}
+  .commit .ico svg{width:22px;height:22px}
+</style>
+
+<section class="s-team" id="team" aria-labelledby="team-title">
+  <div class="container">
+    <div class="head">
+      <div>
+        <span class="eyebrow">Who we are</span>
+        <h2 class="section-title" id="team-title" data-reveal="mask"><span class="line"><span>People who have run</span></span><span class="line"><span>the programs they</span></span><span class="line"><span>now advise</span></span></h2>
+      </div>
+      <p class="section-lead" data-reveal="up">GHRS brings together epidemiologists, data scientists, biomedical researchers and former program leaders. Between us, we have run national and district disease control programs, led malaria elimination work in high-burden tribal districts, and designed and evaluated initiatives for bilateral and multilateral funders.</p>
+    </div>
+
+    <article class="person" data-reveal="up">
+      <img class="avatar" src="assets/img/team/altaf-lal.jpg" alt="Dr. Altaf Lal" width="520" height="520" loading="lazy">
+      <div>
+        <p class="role">Founder, GHRS</p>
+        <h3>Dr. Altaf Lal</h3>
+      </div>
+      <p class="bio">Former commissioner on the Lancet Commission on Malaria Eradication. Dr. Lal leads Shrinking the Malaria Map, the GHRS-led review of malaria elimination across 22 Asia-Pacific countries.</p>
+      <!-- Add a publications link when ready, e.g.:
+      <p><a class="text-link" href="https://..." target="_blank" rel="noopener">Publications</a></p> -->
+    </article>
+
+    <div class="how">
+      <div class="photo" data-reveal="zoom">
+        <img src="https://images.unsplash.com/photo-1768814667300-8c9e2007b949?w=1100&q=70&auto=format&fit=crop" alt="Two women looking out of a window of a village house" loading="lazy" width="1100" height="900">
+        <span class="credit">Photo: Unsplash</span>
+      </div>
+      <div class="body">
+        <h3 data-reveal="mask"><span class="line"><span>How we work</span></span></h3>
+        <p data-reveal="up">GHRS assembles a dedicated team for each engagement, and senior experts stay directly involved from design to delivery. We work in close partnership with national institutions and local researchers, because the best evidence is built with, not for, the countries and communities it serves.</p>
+        <ul class="commit" data-stagger>
+          <li><span class="ico" aria-hidden="true"><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M228.24,76.24l-128,128a6,6,0,0,1-8.48,0l-56-56a6,6,0,0,1,8.48-8.48L96,191.51,219.76,67.76a6,6,0,0,1,8.48,8.48Z"/></svg></span>We protect the privacy and security of the data entrusted to us</li>
+          <li><span class="ico" aria-hidden="true"><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M228.24,76.24l-128,128a6,6,0,0,1-8.48,0l-56-56a6,6,0,0,1,8.48-8.48L96,191.51,219.76,67.76a6,6,0,0,1,8.48,8.48Z"/></svg></span>We publish our methods</li>
+          <li><span class="ico" aria-hidden="true"><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M228.24,76.24l-128,128a6,6,0,0,1-8.48,0l-56-56a6,6,0,0,1,8.48-8.48L96,191.51,219.76,67.76a6,6,0,0,1,8.48,8.48Z"/></svg></span>We disclose our funders</li>
+          <li><span class="ico" aria-hidden="true"><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M228.24,76.24l-128,128a6,6,0,0,1-8.48,0l-56-56a6,6,0,0,1,8.48-8.48L96,191.51,219.76,67.76a6,6,0,0,1,8.48,8.48Z"/></svg></span>Clients do not control our findings</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<style>
+  .s-contact{position:relative;overflow:hidden;isolation:isolate;color:var(--on-dark-2);padding-block:144px}
+  @media (min-width:1024px){.s-contact{padding-block:176px}}
+  .s-contact .px{position:absolute;inset:-15% 0;z-index:-2}
+  .s-contact .px img{width:100%;height:100%;object-fit:cover}
+  .s-contact::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(100deg, rgba(16,58,76,.96) 0%, rgba(16,58,76,.88) 55%, rgba(16,58,76,.6) 100%)}
+  .s-contact .grid{display:grid;gap:48px}
+  @media (min-width:1024px){.s-contact .grid{grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:72px;align-items:center}}
+  .s-contact .eyebrow{color:var(--lime)}
+  .s-contact h2{color:#fff;font-size:var(--fs-3xl);margin-top:16px;line-height:1.02}
+  .s-contact h2 em{color:var(--lime);font-weight:500}
+  .s-contact .grid > div > p{margin-top:22px;font-size:var(--fs-md);max-width:34em}
+  .s-contact .actions{margin-top:36px;display:flex;flex-wrap:wrap;gap:12px}
+
+  .contact-card{background:var(--surface);color:var(--ink-2);border-radius:var(--r-lg);padding:30px 28px;box-shadow:var(--shadow)}
+  .contact-card a.row{display:flex;align-items:center;gap:14px;padding:14px 0;text-decoration:none;border-bottom:1px solid var(--line)}
+  .contact-card a.row:hover strong{color:var(--green)}
+  .contact-card a.row .arrow{margin-left:auto;color:var(--ink-3);transition:transform .3s var(--ease), color .3s var(--ease)}
+  .contact-card a.row:hover .arrow{transform:translate(3px,-3px);color:var(--green)}
+  .contact-card small{display:block;font-size:.78rem;color:var(--ink-3);font-weight:600;letter-spacing:.04em}
+  .contact-card strong{display:block;color:var(--ink);font-weight:650;overflow-wrap:anywhere;transition:color .2s var(--ease)}
+  .contact-card .ico svg{width:28px;height:28px}
+  .contact-card .arrow svg{width:20px;height:20px}
+  .contact-card h3{font-family:var(--sans);font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-3);margin-top:24px;font-weight:650}
+  .contact-card dl{margin-top:12px;display:grid;grid-template-columns:auto 1fr;gap:8px 16px;font-size:.92rem}
+  .contact-card dt{color:var(--ink-3)}
+  .contact-card dd{color:var(--ink);font-weight:550}
+  .s-contact .credit{position:absolute;right:16px;bottom:12px;color:#fff;opacity:.7}
+</style>
+
+<section class="s-contact" id="contact" aria-labelledby="contact-title">
+  <div class="px" data-parallax="0.2" aria-hidden="true">
+    <img src="https://images.unsplash.com/photo-1723005315946-4ba11c55de39?w=2000&q=70&auto=format&fit=crop" alt="" loading="lazy" width="2000" height="1333">
+  </div>
+  <div class="container grid">
+    <div>
+      <span class="eyebrow">Get in touch</span>
+      <h2 id="contact-title" data-reveal="mask"><span class="line"><span>Work with</span></span><span class="line"><span>us.</span></span></h2>
+      <p data-reveal="up">Whether you are planning an elimination strategy, evaluating a program, launching a product or building an investment case, GHRS can help you find the evidence and the path forward.</p>
+      <div class="actions" data-reveal="up">
+        <a class="btn btn--light" href="https://calendly.com/info-ghrsllc" target="_blank" rel="noopener">Book a 30-minute scoping call <span class="ico ico--sm" aria-hidden="true"><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M220.24,132.24l-72,72a6,6,0,0,1-8.48-8.48L201.51,134H40a6,6,0,0,1,0-12H201.51L139.76,60.24a6,6,0,0,1,8.48-8.48l72,72A6,6,0,0,1,220.24,132.24Z"/></svg></span>
+        </a>
+      </div>
+    </div>
+    <div class="contact-card" data-reveal="up">
+      <a class="row" href="mailto:info@ghrs.llc">
+        <span class="ico" aria-hidden="true"><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M224,50H32a6,6,0,0,0-6,6V192a14,14,0,0,0,14,14H216a14,14,0,0,0,14-14V56A6,6,0,0,0,224,50ZM208.58,62,128,135.86,47.42,62ZM216,194H40a2,2,0,0,1-2-2V69.64l86,78.78a6,6,0,0,0,8.1,0L218,69.64V192A2,2,0,0,1,216,194Z"/></svg></span>
+        <span><small>EMAIL</small><strong>info@ghrs.llc</strong></span>
+        <span class="ico ico--sm arrow" aria-hidden="true"><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M198,64V168a6,6,0,0,1-12,0V78.48L68.24,196.24a6,6,0,0,1-8.48-8.48L177.52,70H88a6,6,0,0,1,0-12H192A6,6,0,0,1,198,64Z"/></svg></span>
+      </a>
+      <a class="row" href="https://www.linkedin.com/company/ghrsllc" target="_blank" rel="noopener">
+        <span class="ico" aria-hidden="true"><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M216,26H40A14,14,0,0,0,26,40V216a14,14,0,0,0,14,14H216a14,14,0,0,0,14-14V40A14,14,0,0,0,216,26Zm2,190a2,2,0,0,1-2,2H40a2,2,0,0,1-2-2V40a2,2,0,0,1,2-2H216a2,2,0,0,1,2,2ZM94,112v64a6,6,0,0,1-12,0V112a6,6,0,0,1,12,0Zm88,28v36a6,6,0,0,1-12,0V140a22,22,0,0,0-44,0v36a6,6,0,0,1-12,0V112a6,6,0,0,1,12,0v2.11A34,34,0,0,1,182,140ZM98,84A10,10,0,1,1,88,74,10,10,0,0,1,98,84Z"/></svg></span>
+        <span><small>LINKEDIN</small><strong>Follow GHRS</strong></span>
+        <span class="ico ico--sm arrow" aria-hidden="true"><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M198,64V168a6,6,0,0,1-12,0V78.48L68.24,196.24a6,6,0,0,1-8.48-8.48L177.52,70H88a6,6,0,0,1,0-12H192A6,6,0,0,1,198,64Z"/></svg></span>
+      </a>
+      <h3>Company details</h3>
+      <dl>
+        <dt>Legal name</dt><dd>Global Health Research and Strategies LLC</dd>
+        <dt>Entity</dt><dd>Georgia limited liability company</dd>
+        <dt>Organized</dt><dd>20 October 2026</dd>
+        <dt>Based in</dt><dd>Atlanta, Georgia, USA</dd>
+      </dl>
+    </div>
+  </div>
+  <span class="credit">Photo: Unsplash</span>
+</section>
+
+</main>
+
+
+<style>
+  .site-footer{background:var(--forest);color:var(--on-dark-2);padding-block:88px 32px}
+  .site-footer .tagline{font-family:var(--serif);font-weight:600;color:#fff;font-size:clamp(2.2rem,1.2rem + 4.4vw,5.4rem);line-height:1;letter-spacing:-.025em;display:flex;flex-wrap:wrap;gap:0 .35em}
+  .site-footer .tagline .line:nth-child(even) > span{color:var(--lime);font-style:italic;font-weight:500}
+  .site-footer .top{display:grid;gap:40px;margin-top:72px;padding-top:48px;border-top:1px solid oklch(1 0 0 / .14)}
+  @media (min-width:900px){.site-footer .top{grid-template-columns:minmax(0,1.3fr) repeat(2,minmax(0,.7fr));gap:48px}}
+  .foot-brand{display:flex;align-items:center;gap:14px}
+  .foot-brand .chip{background:#fff;border-radius:14px;padding:8px 10px}
+  .foot-brand .logo-mark{width:60px}
+  .foot-brand b{display:block;color:#fff;font-family:var(--serif);font-weight:600;font-size:1.15rem;line-height:1.2}
+  .foot-about{margin-top:18px;max-width:34em;font-size:.95rem}
+  .site-footer h3{font-family:var(--sans);font-size:.78rem;text-transform:uppercase;letter-spacing:.12em;color:var(--on-dark-2);font-weight:650}
+  .foot-list{list-style:none;margin-top:16px;display:grid;gap:10px}
+  .foot-list a{text-decoration:none;font-weight:550;color:#fff;position:relative}
+  .foot-list a::after{content:"";position:absolute;left:0;right:0;bottom:-3px;height:1.5px;background:var(--lime);transform:scaleX(0);transform-origin:left;transition:transform .35s var(--ease)}
+  .foot-list a:hover::after{transform:scaleX(1)}
+  .site-footer .bottom{margin-top:56px;padding-top:24px;border-top:1px solid oklch(1 0 0 / .14);display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px;font-size:.86rem}
+</style>
+
+<footer class="site-footer">
+  <div class="container">
+    <p class="tagline" data-reveal="mask" aria-label="Data. Evidence. Insight. Foresight.">
+      <span class="line" aria-hidden="true"><span>Data.</span></span>
+      <span class="line" aria-hidden="true"><span>Evidence.</span></span>
+      <span class="line" aria-hidden="true"><span>Insight.</span></span>
+      <span class="line" aria-hidden="true"><span>Foresight.</span></span>
+    </p>
+    <div class="top">
+      <div>
+        <div class="foot-brand">
+          <span class="chip"><svg class="logo-mark" viewBox="186 262 462 322" aria-hidden="true" focusable="false">
+  <defs>
+    <linearGradient id="lm-wave" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#14B04F"/><stop offset="1" stop-color="#6CC20A"/></linearGradient>
+    <linearGradient id="lm-b2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0E8C8C"/><stop offset="1" stop-color="#0B7A6E"/></linearGradient>
+    <linearGradient id="lm-b3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0B3D2E"/><stop offset="1" stop-color="#0E7E72"/></linearGradient>
+  </defs>
+  <rect x="193" y="468" width="33" height="112" rx="16.5" fill="#0B3D2E"/><circle cx="209" cy="438" r="20" fill="#0B3D2E"/>
+  <rect x="271" y="437" width="32" height="133" rx="16" fill="url(#lm-b2)"/><circle cx="287" cy="406" r="20" fill="#0E9696"/>
+  <rect x="348" y="382" width="32" height="198" rx="16" fill="url(#lm-b3)"/><circle cx="364" cy="352" r="21" fill="#0B3D2E"/>
+  <rect x="418" y="443" width="31" height="119" rx="15.5" fill="#0AA5B0"/><circle cx="434" cy="414" r="19" fill="#2DB84A"/>
+  <rect x="486" y="387" width="31" height="163" rx="15.5" fill="#12A88C"/><circle cx="501" cy="358" r="20" fill="#3DBE3A"/>
+  <path d="M224 525 C 262 532 292 510 320 494 C 348 478 374 465 406 468 C 440 471 456 490 492 481 C 540 470 584 420 612 336" fill="none" stroke="#fff" stroke-width="34" stroke-linecap="round"/>
+  <path d="M224 525 C 262 532 292 510 320 494 C 348 478 374 465 406 468 C 440 471 456 490 492 481 C 540 470 584 420 612 336" fill="none" stroke="url(#lm-wave)" stroke-width="22" stroke-linecap="round"/>
+  <circle cx="619" cy="291" r="24" fill="#6CC20A"/>
+</svg>
+</span>
+          <b>Global Health Research and Strategies LLC</b>
+        </div>
+        <p class="foot-about">Evidence for the decisions that end diseases: forecasting, evaluation, value evidence and strategy for global health.</p>
+      </div>
+      <div>
+        <h3>Explore</h3>
+        <ul class="foot-list">
+          <li><a href="#services">Services</a></li>
+          <li><a href="#work">Our work</a></li>
+          <li><a href="#research">Research</a></li>
+          <li><a href="#why-ghrs">Why GHRS</a></li>
+          <li><a href="#team">Team</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Contact</h3>
+        <ul class="foot-list">
+          <li><a href="mailto:info@ghrs.llc">info@ghrs.llc</a></li>
+          <li><a href="https://www.linkedin.com/company/ghrsllc" target="_blank" rel="noopener">LinkedIn</a></li>
+          <li><a href="https://calendly.com/info-ghrsllc" target="_blank" rel="noopener">Book a scoping call</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="bottom">
+      <span>&copy; 2026 Global Health Research and Strategies LLC. A Georgia limited liability company.</span>
+      <span>Atlanta, Georgia, USA</span>
+    </div>
+  </div>
+</footer>
+
+
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js" defer></script>
+<script src="assets/js/main.js?v=6" defer></script>
+<script src="assets/js/motion.js?v=6" defer></script>
+</body>
+</html>
