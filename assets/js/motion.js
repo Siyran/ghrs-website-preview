@@ -178,12 +178,13 @@
       }
     });
 
-    /* hero drifts down gently on large screens only; it never fades, so the figures stay readable */
+    /* hero drifts down gently on large screens only; fades as you scroll away (not on phones, where the figures sit lower) */
     if (hero) {
       if (wide.matches) {
         var q = Math.min(1, window.scrollY / ((hero.offsetHeight || vh) * 0.8));
-        hero.style.transform = 'translate3d(0,' + (q * 60).toFixed(1) + 'px,0)';
-      } else hero.style.transform = '';
+        hero.style.transform = 'translate3d(0,' + (q * 80).toFixed(1) + 'px,0)';
+        hero.style.opacity = (1 - q * 0.9).toFixed(3);
+      } else { hero.style.transform = ''; hero.style.opacity = ''; }
     }
 
     chapters.forEach(function (c) {
